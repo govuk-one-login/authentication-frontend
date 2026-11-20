@@ -469,6 +469,24 @@ export const pages: Record<string, Page | PageVariant[]> = {
   [PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY]: {
     template: "cannot-change-security-codes-no-identity/index.njk",
   },
+  [PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE]: [
+    {
+      name: "default",
+      template: "cannot-change-security-codes/index.njk",
+      options: {
+        identityFailed: false,
+        onlyDeleteAccount: false,
+      },
+    },
+    {
+      name: "only-delete-account",
+      template: "cannot-change-security-codes/index.njk",
+      options: {
+        identityFailed: false,
+        onlyDeleteAccount: true,
+      },
+    },
+  ],
   [PATH_NAMES.CHANGE_SECURITY_CODES_CONFIRMATION]: [
     {
       name: "sms",
