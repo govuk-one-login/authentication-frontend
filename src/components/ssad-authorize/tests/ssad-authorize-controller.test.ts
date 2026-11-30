@@ -13,12 +13,18 @@ import { describe } from "mocha";
 
 const SSAD_REDIRECT_URL = "https://test-amc-url.com/authorize?state=test-state";
 
-const fakeSsadAuthorizeService = (successfulAuthorizeResponse: boolean) => {
+const AMC_COOKIE = "some-hashed-value";
+
+const fakeSsadAuthorizeService = (
+  successfulAuthorizeResponse: boolean,
+  cookie?: string
+) => {
   return {
     getRedirectUrl: sinon.fake.returns({
       success: successfulAuthorizeResponse,
       data: {
         redirectUrl: successfulAuthorizeResponse ? SSAD_REDIRECT_URL : null,
+        amcCookie: cookie,
         code: successfulAuthorizeResponse
           ? HTTP_STATUS_CODES.OK
           : HTTP_STATUS_CODES.INTERNAL_SERVER_ERROR,
@@ -42,12 +48,30 @@ describe("ssad authorize controller", () => {
   });
 
   describe("ssadAuthorizeGet", () => {
-    it("should redirect to SSAD URL when request is successful", async () => {
-      await ssadAuthorizeGet(fakeSsadAuthorizeService(true))(
+    it("should set the amc cookie and redirect to SSAD URL when request is successful", async () => {
+      await ssadAuthorizeGet(fakeSsadAuthorizeService(true, AMC_COOKIE))(
         req as Request,
         res as Response
       );
+      expect(res.cookie).to.have.been.calledWith("amc", AMC_COOKIE, {
+        secure: true,
+        httpOnly: true,
+        domain: "localhost",
+      });
       expect(res.redirect).to.have.been.calledWith(SSAD_REDIRECT_URL);
+    });
+
+    it("should throw an error and not redirect when the response has no amc cookie", async () => {
+      await assert.rejects(
+        async () =>
+          ssadAuthorizeGet(fakeSsadAuthorizeService(true))(
+            req as Request,
+            res as Response
+          ),
+        Error,
+        "AMC cookie is undefined"
+      );
+      expect(res.redirect).to.not.have.been.called;
     });
 
     it("should throw a BadRequestError when the request is not successful", async () => {
