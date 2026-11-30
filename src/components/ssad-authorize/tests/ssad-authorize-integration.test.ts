@@ -11,6 +11,7 @@ import type { NextFunction, Request, Response } from "express";
 import esmock from "esmock";
 
 const SSAD_REDIRECT_URL = "https://test-amc-url.com/authorize?state=test-state";
+const AMC_COOKIE = "some-cookie-value";
 
 describe("SSAD authorize", () => {
   const REQUEST_PATH = PATH_NAMES.SSAD_AUTHORIZE;
@@ -24,14 +25,20 @@ describe("SSAD authorize", () => {
       sinon.restore();
     });
 
-    it("should redirect to the SSAD URL when request is successful", async () => {
+    it("should set the amc cookie and redirect to the SSAD URL when request is successful", async () => {
       const app = await setupAppWithSessionMiddleware(REQUEST_PATH);
       allowCallToSsadAuthorizeEndpointReturningRedirectUrl(SSAD_REDIRECT_URL);
 
       await request(app)
         .get(REQUEST_PATH)
         .expect(302)
-        .expect("Location", SSAD_REDIRECT_URL);
+        .expect("Location", SSAD_REDIRECT_URL)
+        .expect(
+          "Set-Cookie",
+          new RegExp(
+            `amc=${AMC_COOKIE}; Domain=localhost; Path=/; HttpOnly; Secure`
+          )
+        );
     });
 
     function allowCallToSsadAuthorizeEndpointReturningRedirectUrl(url: string) {
@@ -44,6 +51,7 @@ describe("SSAD authorize", () => {
         .once()
         .reply(200, {
           redirectUrl: url,
+          amcCookie: AMC_COOKIE,
           code: 200,
           success: true,
         });
