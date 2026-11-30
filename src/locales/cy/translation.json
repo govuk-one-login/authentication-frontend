@@ -1858,7 +1858,6 @@
           "errorMessage": "Dewiswch pa ddogfen hunaniaeth oeddech chi’n ei defnyddio",
           "types": {
             "passport": "Pasbort",
-            "biometricResidencePermit": "Trwydded breswylio biometrig neu gerdyn preswylio biometrig",
             "drivingLicence": "Trwydded yrru"
           }
         }

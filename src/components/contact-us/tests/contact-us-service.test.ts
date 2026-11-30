@@ -66,10 +66,6 @@ describe("contact-us-service", () => {
         expectedIdentityDocumentTitle: "Passport",
       },
       {
-        identityDocumentUsed: "biometricResidencePermit",
-        expectedIdentityDocumentTitle: "Biometric residence permit",
-      },
-      {
         identityDocumentUsed: "drivingLicence",
         expectedIdentityDocumentTitle: "Driving licence",
       },
