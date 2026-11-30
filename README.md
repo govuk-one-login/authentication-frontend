@@ -349,8 +349,10 @@ docker compose -f docker-compose.snapshots.yml build
 docker compose -f docker-compose.snapshots.yml up --exit-code-from playwright
 ```
 
-- **NOTE**: Do not run the Playwright tests outside of Docker. There are subtle differences between running them in the container
-  and locally and because of the pipeline we want to make sure we only run them in Docker.
+### Note
+
+- Do not run the Playwright tests outside of Docker. There are subtle differences between running them in the container and locally and because of the pipeline we want to make sure we only run them in Docker.
+- If you're running Playwright tests (the Playwright image is built for `linux/amd64`) from an M-series Macbook running Apple silicon, ensure you toggle the 'Use Rosetta for x86+64/amd64 emulation on Apple Silicon' setting in Docker Desktop (Settings > General). You will need to restart Docker and rebuild the image for the change to take effect.
 
 ## Test failures
 
