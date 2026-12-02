@@ -9,6 +9,7 @@ import { getPermittedJourneyForPath } from "../../../../test/helpers/session-hel
 import { buildMfaMethods } from "../../../../test/helpers/mfa-helper.js";
 import esmock from "esmock";
 import request from "supertest";
+import { setupAccountInterventionsResponse } from "../../../../test/helpers/account-interventions-helpers.js";
 
 const TEST_CONTACT_US_LINK_URL = "https://example.com/contact-us";
 
@@ -24,8 +25,14 @@ describe("Integration:: ipv callback", () => {
 
     after(() => {
       app = undefined;
-      nock.cleanAll();
       sinon.restore();
+    });
+
+    beforeEach(() => {
+      nock.cleanAll();
+    });
+
+    afterEach(() => {
       delete process.env.SUPPORT_SELF_SERVE_ACCOUNT_DELETION;
     });
 
@@ -48,6 +55,16 @@ describe("Integration:: ipv callback", () => {
         .post(API_ENDPOINTS.REVERIFICATION_RESULT)
         .once()
         .reply(200, { success: false, failure_code: "no_identity_available" });
+      const resetPasswordInterventionResponse = {
+        blocked: false,
+        passwordResetRequired: false,
+        temporarilySuspended: false,
+        reproveIdentity: false,
+      };
+      setupAccountInterventionsResponse(
+        baseApi,
+        resetPasswordInterventionResponse
+      );
 
       const requestPath = PATH_NAMES.IPV_CALLBACK + "?code=12345&state=abcde";
 
@@ -57,12 +74,22 @@ describe("Integration:: ipv callback", () => {
         .expect("Location", PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES);
     });
 
-    it("should redirect to CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY when no identity is available and self-serve account deletion is supported", async () => {
+    it("should redirect to CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY when no identity is available, self-serve account deletion is supported and there is no reset password intervention", async () => {
       process.env.SUPPORT_SELF_SERVE_ACCOUNT_DELETION = "1";
       nock(baseApi)
         .post(API_ENDPOINTS.REVERIFICATION_RESULT)
         .once()
         .reply(200, { success: false, failure_code: "no_identity_available" });
+      const resetPasswordInterventionResponse = {
+        blocked: false,
+        passwordResetRequired: false,
+        temporarilySuspended: false,
+        reproveIdentity: false,
+      };
+      setupAccountInterventionsResponse(
+        baseApi,
+        resetPasswordInterventionResponse
+      );
 
       const requestPath = PATH_NAMES.IPV_CALLBACK + "?code=12345&state=abcde";
 
@@ -72,6 +99,34 @@ describe("Integration:: ipv callback", () => {
         .expect(
           "Location",
           PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY
+        );
+    });
+
+    it("should redirect to CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE when no identity is available, self-serve account deletion is supported and there is a reset password intervention", async () => {
+      process.env.SUPPORT_SELF_SERVE_ACCOUNT_DELETION = "1";
+      nock(baseApi)
+        .post(API_ENDPOINTS.REVERIFICATION_RESULT)
+        .once()
+        .reply(200, { success: false, failure_code: "no_identity_available" });
+      const resetPasswordInterventionResponse = {
+        blocked: false,
+        passwordResetRequired: true,
+        temporarilySuspended: false,
+        reproveIdentity: false,
+      };
+      setupAccountInterventionsResponse(
+        baseApi,
+        resetPasswordInterventionResponse
+      );
+
+      const requestPath = PATH_NAMES.IPV_CALLBACK + "?code=12345&state=abcde";
+
+      await request(app)
+        .get(requestPath)
+        .expect(302)
+        .expect(
+          "Location",
+          PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE
         );
     });
   });

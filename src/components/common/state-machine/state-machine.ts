@@ -85,6 +85,7 @@ const USER_JOURNEY_EVENTS = {
   PASSKEY_VERIFICATION_FAILED: "PASSKEY_VERIFICATION_FAILED",
   SIGN_IN_WITH_PASSKEY: "SIGN_IN_WITH_PASSKEY",
   SIGN_IN_WITHOUT_PASSKEY: "SIGN_IN_WITHOUT_PASSKEY",
+  RESET_PASSWORD_INTERVENTION_EXISTS: "RESET_PASSWORD_INTERVENTION_EXISTS",
 };
 
 export interface AuthStateContext {
@@ -776,6 +777,13 @@ const authStateMachine = createMachine<AuthStateContext>(
           [USER_JOURNEY_EVENTS.IPV_REVERIFICATION_FAILED_OR_DID_NOT_MATCH]: [
             {
               target: [PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_IDENTITY_FAIL],
+            },
+          ],
+          [USER_JOURNEY_EVENTS.RESET_PASSWORD_INTERVENTION_EXISTS]: [
+            {
+              target: [
+                PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE,
+              ],
             },
           ],
         },
