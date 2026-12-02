@@ -89,11 +89,9 @@ export function ssadCallbackGet(
 }
 
 function getErrorDescription(result: AMCOutcome) {
-  const accountDeleteAction = result.actions.find(
-    (action) => action.action === AMC_SCOPE.ACCOUNT_DELETE
-  );
+  const failedAction = result.actions.find((action) => !action.success);
 
-  return accountDeleteAction?.details?.error?.description;
+  return failedAction?.details?.error?.description;
 }
 
 function getJourneyEventForError(

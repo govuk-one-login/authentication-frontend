@@ -53,7 +53,7 @@ export interface AMCOutcome {
 }
 
 export interface AMCAction {
-  action: AMC_SCOPE;
+  action: string;
   startedAt: number;
   completedAt: number;
   success: boolean;
