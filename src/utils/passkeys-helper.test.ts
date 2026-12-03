@@ -5,7 +5,7 @@ import {
   isInPasskeyPhasedRollout,
 } from "./passkeys-helper.js";
 import { expect, sinon } from "../../test/utils/test-utils.js";
-import type { Request, Response } from "express";
+import type { Request } from "express";
 import { createMockRequest } from "../../test/helpers/mock-request-helper.js";
 
 describe("passkeys helper", () => {
@@ -16,7 +16,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -29,7 +28,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: null,
           isInPasskeyPhasedRollout: true,
@@ -42,7 +40,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: false,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -55,7 +52,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: true,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -68,7 +64,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: true,
-          supportPasskeyRegistration: true,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -81,7 +76,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: false,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -94,7 +88,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           reauthenticate: "12345",
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
@@ -108,7 +101,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -121,7 +113,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: null,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -134,7 +125,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: true,
           isInPasskeyPhasedRollout: true,
@@ -147,7 +137,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: false,
@@ -160,7 +149,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          supportPasskeyRegistration: true,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           isInPasskeyPhasedRollout: true,
@@ -198,13 +186,8 @@ describe("passkeys helper", () => {
             },
           },
         });
-        const res = {
-          locals: {
-            supportPasskeyRegistration: conditions.supportPasskeyRegistration,
-          },
-        } as any as Response;
 
-        expect(shouldPromptToRegisterPasskey(req, res)).to.eq(expected);
+        expect(shouldPromptToRegisterPasskey(req)).to.eq(expected);
       });
     });
 
@@ -256,11 +239,8 @@ describe("passkeys helper", () => {
               },
             },
           });
-          const res = {
-            locals: { supportPasskeyRegistration: true },
-          } as any as Response;
 
-          expect(shouldPromptToRegisterPasskey(req, res)).to.eq(expected);
+          expect(shouldPromptToRegisterPasskey(req)).to.eq(expected);
         });
       });
     });
@@ -332,11 +312,7 @@ describe("passkeys helper", () => {
             },
           });
 
-          const res = {
-            locals: { supportPasskeyRegistration: true },
-          } as any as Response;
-
-          expect(shouldPromptToRegisterPasskey(req, res)).to.eq(
+          expect(shouldPromptToRegisterPasskey(req)).to.eq(
             expectedShouldPromptToRegister
           );
         });
@@ -388,11 +364,8 @@ describe("passkeys helper", () => {
               },
             },
           });
-          const res = {
-            locals: { supportPasskeyRegistration: true },
-          } as any as Response;
 
-          expect(shouldPromptToRegisterPasskey(req, res)).to.eq(
+          expect(shouldPromptToRegisterPasskey(req)).to.eq(
             expectedShouldPromptToRegister
           );
         });
@@ -405,54 +378,33 @@ describe("passkeys helper", () => {
       {
         browserSupportsWebAuthn: true,
         hasActivePasskey: true,
-        supportPasskeyUsage: true,
         expected: true,
       },
       {
         browserSupportsWebAuthn: false,
         hasActivePasskey: true,
-        supportPasskeyUsage: true,
         expected: false,
       },
       {
         browserSupportsWebAuthn: true,
         hasActivePasskey: false,
-        supportPasskeyUsage: true,
-        expected: false,
-      },
-      {
-        browserSupportsWebAuthn: true,
-        hasActivePasskey: true,
-        supportPasskeyUsage: false,
         expected: false,
       },
       {
         browserSupportsWebAuthn: true,
         hasActivePasskey: null,
-        supportPasskeyUsage: true,
         expected: false,
       },
     ];
 
     testCases.forEach(
-      (
-        {
-          browserSupportsWebAuthn,
-          hasActivePasskey,
-          supportPasskeyUsage,
-          expected,
-        },
-        index
-      ) => {
-        it(`[${index}] should return ${expected} when browserSupportsWebAuthn=${browserSupportsWebAuthn}, hasActivePasskey=${hasActivePasskey}, supportPasskeyUsage=${supportPasskeyUsage}`, () => {
+      ({ browserSupportsWebAuthn, hasActivePasskey, expected }, index) => {
+        it(`[${index}] should return ${expected} when browserSupportsWebAuthn=${browserSupportsWebAuthn}, hasActivePasskey=${hasActivePasskey}`, () => {
           const req = {
             session: { user: { browserSupportsWebAuthn, hasActivePasskey } },
           } as any as Request;
-          const res = {
-            locals: { supportPasskeyUsage },
-          } as any as Response;
 
-          expect(shouldPromptToSignInWithPasskey(req, res)).to.eq(expected);
+          expect(shouldPromptToSignInWithPasskey(req)).to.eq(expected);
         });
       }
     );
