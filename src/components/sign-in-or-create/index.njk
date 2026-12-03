@@ -85,9 +85,7 @@
 {% endblock %}
 
 {% block scripts %}
-  {% if supportPasskeyUsage or supportPasskeyRegistration %}
-    <script {% if scriptNonce %} nonce="{{ scriptNonce }}"{%  endif %}>
-      console.log(`browserSupportsWebAuthn ${SimpleWebAuthnBrowser.browserSupportsWebAuthn()}`)
-    </script>
-  {% endif %}
+  <script {% if scriptNonce %} nonce="{{ scriptNonce }}"{%  endif %}>
+    console.log(`browserSupportsWebAuthn ${SimpleWebAuthnBrowser.browserSupportsWebAuthn()}`)
+  </script>
 {% endblock %}
