@@ -6,10 +6,7 @@ import {
   isBackTransition,
 } from "../components/common/state-machine/go-back-history.js";
 
-export function transitionForbidden(
-  req: Request,
-  passkeysEnabled?: boolean
-): boolean {
+export function transitionForbidden(req: Request): boolean {
   const nextPath = req.session.user.journey.nextPath;
 
   const isOnNextPath = nextPath === req.path;
@@ -17,7 +14,6 @@ export function transitionForbidden(
     req.path
   );
   const isGoingBack =
-    passkeysEnabled &&
     goBackHistoryAllowList.includes(nextPath) &&
     isBackTransition(req.session.user.journey.goBackHistory ?? [], req.path);
 
@@ -29,9 +25,7 @@ export function allowUserJourneyMiddleware(
   res: Response,
   next: NextFunction
 ): void {
-  const passkeysEnabled =
-    res.locals.supportPasskeyRegistration || res.locals.supportPasskeyUsage;
-  if (transitionForbidden(req, passkeysEnabled)) {
+  if (transitionForbidden(req)) {
     const nextPath = req.session.user.journey.nextPath;
     req.log.warn(
       `User tried invalid journey to ${
@@ -51,9 +45,7 @@ export async function allowAndPersistUserJourneyMiddleware(
   res: Response,
   next: NextFunction
 ): Promise<void> {
-  const passkeysEnabled =
-    res.locals.supportPasskeyRegistration || res.locals.supportPasskeyUsage;
-  if (transitionForbidden(req, passkeysEnabled)) {
+  if (transitionForbidden(req)) {
     const nextPath = req.session.user.journey.nextPath;
     req.log.warn(
       `User tried invalid journey to ${
