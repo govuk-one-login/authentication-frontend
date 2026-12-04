@@ -26,7 +26,6 @@ services:
       FRONTEND_API_BASE_URL: http://api-stub:8080/
       API_BASE_URL: http://api-stub:8080/
       ORCH_TO_AUTH_AUDIENCE: http://proxy/
-      SUPPORT_PASSKEY_USAGE: "1"
       PORT: 4401
     command: "node --enable-source-maps dist/server.js"
     healthcheck:
