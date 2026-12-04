@@ -15,8 +15,6 @@ import {
   getDefaultChannel,
   showTestBanner,
   getAccountDomain,
-  getPasskeyPromptClientAllowList,
-  getPasskeyPromptClientDenyList,
   getPasskeyRolloutPercentage,
 } from "../../src/config.js";
 import { CHANNEL } from "../../src/app.constants.js";
@@ -180,30 +178,6 @@ describe("config", () => {
     );
   });
 
-  describe("getPasskeyPromptClientAllowList", () => {
-    [
-      {
-        input: "client1,client2,client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      {
-        input: "client1 , client2 , client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      { input: "single-client", expected: ["single-client"] },
-    ].forEach(({ input, expected }) => {
-      it(`should return ${JSON.stringify(expected)} when set to '${input}'`, () => {
-        process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST = input;
-        expect(getPasskeyPromptClientAllowList()).to.deep.equal(expected);
-      });
-    });
-
-    it("should return empty array when not set", () => {
-      delete process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST;
-      expect(getPasskeyPromptClientAllowList()).to.deep.equal([]);
-    });
-  });
-
   describe("getPasskeyRolloutPercentage", () => {
     [
       {
@@ -227,30 +201,6 @@ describe("config", () => {
         process.env.PASSKEY_ROLLOUT_PERCENTAGE = passkeyRolloutPercentage;
         expect(getPasskeyRolloutPercentage()).to.equal(expected);
       });
-    });
-  });
-
-  describe("getPasskeyPromptClientDenyList", () => {
-    [
-      {
-        input: "client1,client2,client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      {
-        input: "client1 , client2 , client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      { input: "single-client", expected: ["single-client"] },
-    ].forEach(({ input, expected }) => {
-      it(`should return ${JSON.stringify(expected)} when set to '${input}'`, () => {
-        process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST = input;
-        expect(getPasskeyPromptClientDenyList()).to.deep.equal(expected);
-      });
-    });
-
-    it("should return empty array when not set", () => {
-      delete process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST;
-      expect(getPasskeyPromptClientDenyList()).to.deep.equal([]);
     });
   });
 });
