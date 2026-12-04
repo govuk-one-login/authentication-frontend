@@ -191,14 +191,6 @@ export function useRebrand(): boolean {
   return process.env.USE_REBRAND === "1";
 }
 
-export function supportPasskeyUsage(): boolean {
-  return process.env.SUPPORT_PASSKEY_USAGE === "1";
-}
-
-export function supportPasskeyRegistration(): boolean {
-  return process.env.SUPPORT_PASSKEY_REGISTRATION === "1";
-}
-
 export function enablePasskeyContactForm(): boolean {
   return process.env.ENABLE_PASSKEY_CONTACT_FORM === "1";
 }

@@ -10,8 +10,6 @@ import {
   supportHttpKeepAlive,
   getPrivacyNoticeRedirectEnabled,
   useRebrand,
-  supportPasskeyUsage,
-  supportPasskeyRegistration,
   supportNewInternationalSms,
   supportSelfServeAccountDeletion,
   getDefaultChannel,
@@ -96,16 +94,6 @@ describe("config", () => {
         name: "useRebrand",
         envVar: "USE_REBRAND",
         fn: useRebrand,
-      },
-      {
-        name: "supportPasskeyUsage",
-        envVar: "SUPPORT_PASSKEY_USAGE",
-        fn: supportPasskeyUsage,
-      },
-      {
-        name: "supportPasskeyRegistration",
-        envVar: "SUPPORT_PASSKEY_REGISTRATION",
-        fn: supportPasskeyRegistration,
       },
       {
         name: "supportNewInternationalSms",
