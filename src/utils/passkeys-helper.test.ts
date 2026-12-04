@@ -174,8 +174,6 @@ describe("passkeys helper", () => {
         index
       ) => {
         it(`[${index}] should return ${expectedShouldPromptToRegister} when passwordResetJourney=${isPasswordResetJourney}, withinForcedPasswordResetJourney=${withinForcedPasswordResetJourney} and isCommonPasswordResetJourney=${isCommonPasswordResetJourney}`, () => {
-          process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST = "valid-rp-client-id";
-
           const req = createMockRequest("", {
             session: {
               user: {
@@ -223,8 +221,6 @@ describe("passkeys helper", () => {
         index
       ) => {
         it(`[${index}] should return ${expectedShouldPromptToRegister} when isMfaRequired=${isMfaRequired} and isUpliftRequired=${isUpliftRequired}`, () => {
-          process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST = "valid-rp-client-id";
-
           const req = createMockRequest("", {
             session: {
               user: {

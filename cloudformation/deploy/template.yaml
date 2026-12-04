@@ -373,7 +373,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyPromptClientAllowList: "skwdHH2y6ERjJWTPSoAFbSt8lX04OgtI"
       PasskeyRolloutPercentage: 100
     authdev2:
       cloudfrontDistributionStackName: "authdev2-cloudfront"
@@ -392,7 +391,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyPromptClientAllowList: "rPEUe0hRrHqf0i0es1gYjKxE5ceGN7VK"
       PasskeyRolloutPercentage: 100
     authdev3:
       cloudfrontDistributionStackName: "authdev3-cloudfront"
@@ -406,7 +404,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyPromptClientAllowList: ""
       PasskeyRolloutPercentage: 100
     dev:
       DeployServiceDownPage: "Yes"
@@ -433,7 +430,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyPromptClientAllowList: "J3tedNRsfssnsf4STuc2NNIV1C1gdxBB"
       serviceDownPageRegistry: "975050272416.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-w62weogzsdkb"
       PasskeyRolloutPercentage: 100
     build:
@@ -461,7 +457,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyPromptClientAllowList: "Ykg9fGyY76On4e8tPvFabK5BIl65EkGH"
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
       PasskeyRolloutPercentage: 100
     staging:
@@ -496,7 +491,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyPromptClientAllowList: "EB2EC91OpyzuhI7C2nw1aiEK2q8,3NKFv679oYlMdyrhKErrTGbzBy2h8rrd,nsR2wZ7EebJ2VOzE1LUa9iAVadunWQP3,EMGmY82k-92QSakDl_9keKDFmZY" # mobile sts, rp-stub, perf-test client, home client
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
       PasskeyRolloutPercentage: 100
     integration:
@@ -525,7 +519,6 @@ Mappings:
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
       EnableCloudwatchMetrics: "No"
-      PasskeyPromptClientAllowList: ""
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
       PasskeyRolloutPercentage: 100
     production:
@@ -557,7 +550,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "No"
-      PasskeyPromptClientAllowList: ""
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
       PasskeyRolloutPercentage: 100
 
@@ -1092,14 +1084,6 @@ Resources:
               Value: !If [PrivacyNoticeRedirectEnabled, "1", "0"]
             - Name: USE_REBRAND
               Value: !If [UseRebrand, "1", "0"]
-            - Name: PASSKEY_PROMPT_CLIENT_ALLOW_LIST
-              Value: !FindInMap
-                - EnvironmentConfiguration
-                - !If
-                  - UseSubEnvironment
-                  - !Ref SubEnvironment
-                  - !Ref Environment
-                - PasskeyPromptClientAllowList
             - Name: SUPPORT_NEW_INTERNATIONAL_SMS
               Value: !If [SupportNewInternationalSms, "1", "0"]
             - Name: SUPPORT_SELF_SERVE_ACCOUNT_DELETION
