@@ -276,52 +276,6 @@ Conditions:
                 ]
               - "Yes"
 
-  SupportPasskeyUsage:
-    Fn::Or:
-      - Fn::And:
-          - !Condition UseSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref SubEnvironment,
-                  SupportPasskeyUsage,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-      - Fn::And:
-          - !Condition NotSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref Environment,
-                  SupportPasskeyUsage,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-
-  SupportPasskeyRegistration:
-    Fn::Or:
-      - Fn::And:
-          - !Condition UseSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref SubEnvironment,
-                  SupportPasskeyRegistration,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-      - Fn::And:
-          - !Condition NotSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref Environment,
-                  SupportPasskeyRegistration,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-
   SupportNewInternationalSms:
     Fn::Or:
       - Fn::And:
@@ -439,8 +393,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.authdev1.dev.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
@@ -462,8 +414,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.authdev2.dev.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
@@ -480,8 +430,6 @@ Mappings:
       DeviceIntelligenceEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.dev.account.gov.uk" # Note: Authdev3 is directly integrated with orch
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
@@ -511,8 +459,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.dev.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
@@ -543,8 +489,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.build.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "No"
@@ -582,8 +526,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.staging.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
@@ -616,8 +558,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.integration.account.gov.uk"
       PrivacyNoticeRedirectEnabled: "Yes"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       EnableCloudwatchMetrics: "No"
@@ -651,8 +591,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.account.gov.uk"
       PrivacyNoticeRedirectEnabled: "Yes"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
       EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "No"
@@ -1193,10 +1131,6 @@ Resources:
               Value: !If [PrivacyNoticeRedirectEnabled, "1", "0"]
             - Name: USE_REBRAND
               Value: !If [UseRebrand, "1", "0"]
-            - Name: SUPPORT_PASSKEY_USAGE
-              Value: !If [SupportPasskeyUsage, "1", "0"]
-            - Name: SUPPORT_PASSKEY_REGISTRATION
-              Value: !If [SupportPasskeyRegistration, "1", "0"]
             - Name: PASSKEY_PROMPT_CLIENT_ALLOW_LIST
               Value: !FindInMap
                 - EnvironmentConfiguration
