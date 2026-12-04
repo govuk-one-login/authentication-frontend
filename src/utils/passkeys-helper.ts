@@ -63,18 +63,6 @@ export function shouldPromptToSignInWithPasskey(req: Request): boolean {
   );
 }
 
-export function isInPasskeyPhasedRollout(req: Request): boolean {
-  const passkeyRolloutPercentage = getPasskeyRolloutPercentage();
-
-  if (!passkeyRolloutPercentage) {
-    req.log.info("No passkey rollout percentage configured");
-    return false;
-  }
-
-  const randomPercentage = Math.random() * 100;
-  return randomPercentage <= passkeyRolloutPercentage;
-}
-
 function userHasBeenOnPasswordResetJourney(req: Request) {
   return (
     req.session.user?.isPasswordResetJourney ||

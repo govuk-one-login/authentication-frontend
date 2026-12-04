@@ -98,7 +98,6 @@ export interface UserSession {
   needsForcedMFAReset?: boolean;
   browserSupportsWebAuthn?: boolean;
   backendIndicatesPasskeyPromptShouldBeSkipped?: boolean;
-  isInPasskeyPhasedRollout?: boolean;
   cannotSignInPasskeyAuthOptions?: string;
   accountInterventionAppliedDuringPasskeyRegistration?: boolean;
 }
