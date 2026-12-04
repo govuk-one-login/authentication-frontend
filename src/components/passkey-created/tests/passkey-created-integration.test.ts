@@ -15,7 +15,6 @@ describe("Integration:: passkey created", () => {
   let sessionUserOverrides: Partial<UserSession> = {};
 
   before(async () => {
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "1";
     const { createApp } = await esmock(
       "../../../app.js",
       {},
@@ -49,7 +48,6 @@ describe("Integration:: passkey created", () => {
   after(() => {
     sinon.restore();
     app = undefined;
-    delete process.env.SUPPORT_PASSKEY_REGISTRATION;
   });
 
   afterEach(() => {

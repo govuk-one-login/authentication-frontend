@@ -28,8 +28,6 @@ describe("Integration:: create passkey", () => {
   let capturedUserSession: UserSession;
 
   before(async () => {
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "1";
-    process.env.SUPPORT_ACCOUNT_INTERVENTIONS = "1";
     const { createApp } = await esmock(
       "../../../app.js",
       {},
@@ -74,7 +72,6 @@ describe("Integration:: create passkey", () => {
   after(() => {
     sinon.restore();
     app = undefined;
-    delete process.env.SUPPORT_PASSKEY_REGISTRATION;
   });
 
   it("should return create passkey page", async () => {

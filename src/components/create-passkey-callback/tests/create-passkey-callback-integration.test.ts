@@ -21,7 +21,6 @@ describe("Integration:: create passkey callback", () => {
   let capturedUserSession: UserSession;
 
   before(async () => {
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "1";
     baseApi = process.env.FRONTEND_API_BASE_URL;
     const { createApp } = await esmock(
       "../../../app.js",

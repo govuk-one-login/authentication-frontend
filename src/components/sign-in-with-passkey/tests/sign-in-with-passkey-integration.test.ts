@@ -254,7 +254,6 @@ describe("Integration:: sign in with passkey - back navigation", () => {
   });
 
   after(() => {
-    delete process.env.SUPPORT_PASSKEY_USAGE;
     sinon.restore();
     app = undefined;
   });

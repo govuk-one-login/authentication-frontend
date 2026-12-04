@@ -18,9 +18,6 @@ describe("Integration:: cannot sign in passkey", () => {
   let capturedSession: UserSession;
 
   before(async () => {
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "1";
-
     const { createApp } = await esmock(
       "../../../app.js",
       {},
