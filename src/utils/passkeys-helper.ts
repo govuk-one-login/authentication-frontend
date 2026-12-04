@@ -8,10 +8,6 @@ export function shouldPromptToRegisterPasskey(req: Request): boolean {
   const { user } = req.session;
   const userHasActivePasskeyOrUnknown = user?.hasActivePasskey !== false;
 
-  if (!user.isInPasskeyPhasedRollout) {
-    req.log.info("User not in passkey phased rollout, skipping passkey prompt");
-    return false;
-  }
   if (!user?.browserSupportsWebAuthn) {
     req.log.info(
       "Browser does not support WebAuthn, cannot register a passkey, skipping passkey prompt"

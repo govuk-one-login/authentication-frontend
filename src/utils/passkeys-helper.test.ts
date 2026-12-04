@@ -2,9 +2,8 @@ import { describe } from "mocha";
 import {
   shouldPromptToRegisterPasskey,
   shouldPromptToSignInWithPasskey,
-  isInPasskeyPhasedRollout,
 } from "./passkeys-helper.js";
-import { expect, sinon } from "../../test/utils/test-utils.js";
+import { expect } from "../../test/utils/test-utils.js";
 import type { Request } from "express";
 import { createMockRequest } from "../../test/helpers/mock-request-helper.js";
 
@@ -18,7 +17,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: true,
@@ -30,7 +28,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: null,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: true,
@@ -42,7 +39,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -54,7 +50,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -66,7 +61,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: true,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -78,7 +72,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -91,7 +84,6 @@ describe("passkeys helper", () => {
           reauthenticate: "12345",
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -103,7 +95,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -115,7 +106,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -127,7 +117,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: true,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
         expected: false,
@@ -139,19 +128,6 @@ describe("passkeys helper", () => {
           hasSkippedPasskeyRegistration: false,
           rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: false,
-          accountInterventionAppliedDuringPasskeyRegistration: false,
-        },
-        expected: false,
-      },
-      {
-        conditions: {
-          browserSupportsWebAuthn: true,
-          hasActivePasskey: false,
-          hasSkippedPasskeyRegistration: false,
-          rpClientId: "valid-rp-client-id",
-          backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          isInPasskeyPhasedRollout: true,
           accountInterventionAppliedDuringPasskeyRegistration: true,
         },
         expected: false,
@@ -172,7 +148,6 @@ describe("passkeys helper", () => {
               reauthenticate: conditions.reauthenticate,
               backendIndicatesPasskeyPromptShouldBeSkipped:
                 conditions.backendIndicatesPasskeyPromptShouldBeSkipped,
-              isInPasskeyPhasedRollout: conditions.isInPasskeyPhasedRollout,
               accountInterventionAppliedDuringPasskeyRegistration:
                 conditions.accountInterventionAppliedDuringPasskeyRegistration,
               isPasswordResetJourney: false,
@@ -229,7 +204,6 @@ describe("passkeys helper", () => {
                 reauthenticate: false,
                 isMfaRequired: true,
                 isUpliftRequired: false,
-                isInPasskeyPhasedRollout: true,
                 isPasswordResetJourney: false,
                 withinForcedPasswordResetJourney: false,
                 isCommonPasswordResetJourney: false,
@@ -301,7 +275,6 @@ describe("passkeys helper", () => {
                 backendIndicatesPasskeyPromptShouldBeSkipped: false,
                 isMfaRequired: true,
                 isUpliftRequired: false,
-                isInPasskeyPhasedRollout: true,
                 isPasswordResetJourney,
                 withinForcedPasswordResetJourney,
                 isCommonPasswordResetJourney,
@@ -357,7 +330,6 @@ describe("passkeys helper", () => {
                 isPasswordResetJourney: false,
                 withinForcedPasswordResetJourney: false,
                 isCommonPasswordResetJourney: false,
-                isInPasskeyPhasedRollout: true,
               },
               client: {
                 rpClientId: "valid-rp-client-id",
@@ -408,77 +380,5 @@ describe("passkeys helper", () => {
         });
       }
     );
-  });
-
-  describe("isInPasskeyPhasedRollout", () => {
-    let mathRandomStub: sinon.SinonStub;
-
-    afterEach(() => {
-      mathRandomStub?.restore();
-      delete process.env.PASSKEY_ROLLOUT_PERCENTAGE;
-    });
-
-    const testCases = [
-      {
-        rolloutPercentage: undefined,
-        randomValue: 0.1,
-        expected: false,
-      },
-      {
-        rolloutPercentage: "0.25",
-        randomValue: 0.0024,
-        expected: true,
-      },
-      {
-        rolloutPercentage: "0.25",
-        randomValue: 0.0025,
-        expected: true,
-      },
-      {
-        rolloutPercentage: "0.25",
-        randomValue: 0.0026,
-        expected: false,
-      },
-      {
-        rolloutPercentage: "0",
-        randomValue: 0.1,
-        expected: false,
-      },
-      {
-        rolloutPercentage: "50",
-        randomValue: 0.3,
-        expected: true,
-      },
-      {
-        rolloutPercentage: "50",
-        randomValue: 0.7,
-        expected: false,
-      },
-      {
-        rolloutPercentage: "60",
-        randomValue: 0.6,
-        expected: true,
-      },
-      {
-        rolloutPercentage: "100",
-        randomValue: 0.99,
-        expected: true,
-      },
-      {
-        rolloutPercentage: "abc",
-        randomValue: 0.1,
-        expected: false,
-      },
-    ];
-
-    testCases.forEach(({ rolloutPercentage, randomValue, expected }, index) => {
-      it(`[${index}] should return ${expected} when PASSKEY_ROLLOUT_PERCENTAGE is ${rolloutPercentage} and Math.random returns ${randomValue}`, () => {
-        process.env.PASSKEY_ROLLOUT_PERCENTAGE = rolloutPercentage;
-        mathRandomStub = sinon.stub(Math, "random").returns(randomValue);
-        const req = createMockRequest("");
-
-        expect(isInPasskeyPhasedRollout(req)).to.eq(expected);
-      });
-    });
   });
 });
