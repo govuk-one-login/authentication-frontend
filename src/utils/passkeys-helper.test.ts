@@ -105,8 +105,6 @@ describe("passkeys helper", () => {
 
     testCases.forEach(({ conditions, expected }, index) => {
       it(`[${index}] should return ${expected} when conditions=${JSON.stringify(conditions)}`, () => {
-        process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST = "invalid-rp-client-id";
-
         const req = createMockRequest("", {
           session: {
             user: {
