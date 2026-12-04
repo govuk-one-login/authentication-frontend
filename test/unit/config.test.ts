@@ -36,7 +36,6 @@ describe("config", () => {
     delete process.env.DEFAULT_CHANNEL;
     delete process.env.APP_ENV;
     delete process.env.SERVICE_DOMAIN;
-    delete process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST;
   });
 
   describe("boolean flag methods", () => {
