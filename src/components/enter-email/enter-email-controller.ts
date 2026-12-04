@@ -68,8 +68,7 @@ async function getExistingUserAndPopulateSessionData(
     email,
     clientSessionId,
     persistentSessionId,
-    req,
-    res.locals.supportPasskeyUsage === true
+    req
   );
 
   if (!result.success) {
@@ -190,7 +189,7 @@ export function enterEmailCreatePost(
     if (doesUserExist === undefined) return;
 
     if (doesUserExist) {
-      const userJourneyEvent = shouldPromptToSignInWithPasskey(req, res)
+      const userJourneyEvent = shouldPromptToSignInWithPasskey(req)
         ? USER_JOURNEY_EVENTS.ACCOUNT_FOUND_WITH_PASSKEY_CREATE
         : USER_JOURNEY_EVENTS.ACCOUNT_FOUND_CREATE;
       return res.redirect(

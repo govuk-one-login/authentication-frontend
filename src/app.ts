@@ -24,8 +24,6 @@ import {
   getVitalSignsIntervalSeconds,
   supportAccountInterventions,
   supportAuthorizeController,
-  supportPasskeyRegistration,
-  supportPasskeyUsage,
   supportSelfServeAccountDeletion,
 } from "./config.js";
 import { logErrorMiddleware } from "./middleware/log-error-middleware.js";
@@ -187,17 +185,13 @@ function registerRoutes(app: express.Application) {
     app.use(ssadCallbackRouter);
     app.use(accountDeletedRouter);
   }
-  if (supportPasskeyRegistration()) {
-    app.use(createPasskeyRouter);
-    app.use(createPasskeyCallbackRouter);
-    app.use(passkeyCreatedRouter);
-  }
-  if (supportPasskeyUsage()) {
-    app.use(signInWithPasskeyRouter);
-    app.use(accountExistsWithPasskeyRouter);
-    app.use(cannotSignInPasskeyRouter);
-    app.use(journeyRouter);
-  }
+  app.use(createPasskeyRouter);
+  app.use(createPasskeyCallbackRouter);
+  app.use(passkeyCreatedRouter);
+  app.use(signInWithPasskeyRouter);
+  app.use(accountExistsWithPasskeyRouter);
+  app.use(cannotSignInPasskeyRouter);
+  app.use(journeyRouter);
 
   // Development tools
   if (getAppEnv() !== APP_ENV_NAME.PROD && getAppEnv() !== APP_ENV_NAME.INT) {

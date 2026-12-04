@@ -25,7 +25,6 @@ describe("Integration::journey controller", () => {
             res.locals.sessionId = "test-session-id";
             res.locals.clientSessionId = "test-client-session-id";
             res.locals.persistentSessionId = "test-persistent-session-id";
-            res.locals.supportPasskeyUsage = true;
 
             req.session.user = {
               email: "test@test.com",

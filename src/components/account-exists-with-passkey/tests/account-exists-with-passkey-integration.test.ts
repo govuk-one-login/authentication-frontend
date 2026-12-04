@@ -25,7 +25,6 @@ describe("Integration:: account exists with passkey", () => {
             next: NextFunction
           ): void {
             res.locals.sessionId = "tDy103saszhcxbQq0-mjdzU854";
-            res.locals.supportPasskeyUsage = true;
 
             req.session.user = {
               email: "test@test.com",
@@ -47,13 +46,8 @@ describe("Integration:: account exists with passkey", () => {
     return await createApp();
   }
 
-  beforeEach(async () => {
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
-  });
-
   afterEach(() => {
     sinon.restore();
-    delete process.env.SUPPORT_PASSKEY_USAGE;
   });
 
   it("should render the page when journey state permits access", async () => {

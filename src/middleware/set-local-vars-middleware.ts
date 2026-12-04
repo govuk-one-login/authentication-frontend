@@ -3,8 +3,6 @@ import {
   getAccountManagementUrl,
   getAnalyticsCookieDomain,
   getLanguageToggleEnabled,
-  supportPasskeyUsage,
-  supportPasskeyRegistration,
 } from "../config.js";
 import { generateNonce } from "../utils/strings.js";
 export async function setLocalVarsMiddleware(
@@ -16,7 +14,5 @@ export async function setLocalVarsMiddleware(
   res.locals.accountManagementUrl = getAccountManagementUrl();
   res.locals.analyticsCookieDomain = getAnalyticsCookieDomain();
   res.locals.languageToggleEnabled = getLanguageToggleEnabled();
-  res.locals.supportPasskeyUsage = supportPasskeyUsage();
-  res.locals.supportPasskeyRegistration = supportPasskeyRegistration();
   next();
 }

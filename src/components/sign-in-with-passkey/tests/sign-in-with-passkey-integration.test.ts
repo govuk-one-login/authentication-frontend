@@ -15,8 +15,6 @@ describe("Integration:: sign in with passkey", () => {
   let baseApi: string;
 
   before(async () => {
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
-
     const { createApp } = await esmock(
       "../../../app.js",
       {},
@@ -220,8 +218,6 @@ describe("Integration:: sign in with passkey - back navigation", () => {
   let capturedSession: any;
 
   before(async () => {
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
-
     const { createApp } = await esmock(
       "../../../app.js",
       {},
@@ -236,7 +232,6 @@ describe("Integration:: sign in with passkey - back navigation", () => {
             res.locals.clientSessionId = commonVariables.clientSessionId;
             res.locals.persistentSessionId =
               commonVariables.diPersistentSessionId;
-            res.locals.supportPasskeyUsage = true;
 
             req.session.user = {
               journey: {
@@ -259,7 +254,6 @@ describe("Integration:: sign in with passkey - back navigation", () => {
   });
 
   after(() => {
-    delete process.env.SUPPORT_PASSKEY_USAGE;
     sinon.restore();
     app = undefined;
   });

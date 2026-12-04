@@ -10,8 +10,6 @@ import {
   supportHttpKeepAlive,
   getPrivacyNoticeRedirectEnabled,
   useRebrand,
-  supportPasskeyUsage,
-  supportPasskeyRegistration,
   supportNewInternationalSms,
   supportSelfServeAccountDeletion,
   getDefaultChannel,
@@ -35,8 +33,6 @@ describe("config", () => {
     delete process.env.SUPPORT_HTTP_KEEP_ALIVE;
     delete process.env.PRIVACY_NOTICE_REDIRECT_ENABLED;
     delete process.env.USE_REBRAND;
-    delete process.env.SUPPORT_PASSKEY_USAGE;
-    delete process.env.SUPPORT_PASSKEY_REGISTRATION;
     delete process.env.SUPPORT_NEW_INTERNATIONAL_SMS;
     delete process.env.SUPPORT_SELF_SERVE_ACCOUNT_DELETION;
     delete process.env.DEFAULT_CHANNEL;
@@ -96,16 +92,6 @@ describe("config", () => {
         name: "useRebrand",
         envVar: "USE_REBRAND",
         fn: useRebrand,
-      },
-      {
-        name: "supportPasskeyUsage",
-        envVar: "SUPPORT_PASSKEY_USAGE",
-        fn: supportPasskeyUsage,
-      },
-      {
-        name: "supportPasskeyRegistration",
-        envVar: "SUPPORT_PASSKEY_REGISTRATION",
-        fn: supportPasskeyRegistration,
       },
       {
         name: "supportNewInternationalSms",

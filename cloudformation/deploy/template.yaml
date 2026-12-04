@@ -276,52 +276,6 @@ Conditions:
                 ]
               - "Yes"
 
-  SupportPasskeyUsage:
-    Fn::Or:
-      - Fn::And:
-          - !Condition UseSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref SubEnvironment,
-                  SupportPasskeyUsage,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-      - Fn::And:
-          - !Condition NotSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref Environment,
-                  SupportPasskeyUsage,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-
-  SupportPasskeyRegistration:
-    Fn::Or:
-      - Fn::And:
-          - !Condition UseSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref SubEnvironment,
-                  SupportPasskeyRegistration,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-      - Fn::And:
-          - !Condition NotSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                  EnvironmentConfiguration,
-                  !Ref Environment,
-                  SupportPasskeyRegistration,
-                  DefaultValue: "No",
-                ]
-              - "Yes"
-
   SupportNewInternationalSms:
     Fn::Or:
       - Fn::And:
@@ -366,29 +320,6 @@ Conditions:
                   SupportSelfServeAccountDeletion,
                   DefaultValue: "No",
                 ]
-              - "Yes"
-
-  EnablePasskeyContactForm:
-    Fn::Or:
-      - Fn::And:
-          - !Condition UseSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                EnvironmentConfiguration,
-                !Ref SubEnvironment,
-                EnablePasskeyContactForm,
-                DefaultValue: "No",
-              ]
-              - "Yes"
-      - Fn::And:
-          - !Condition NotSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                EnvironmentConfiguration,
-                !Ref Environment,
-                EnablePasskeyContactForm,
-                DefaultValue: "No",
-              ]
               - "Yes"
 
   EnableCloudwatchMetrics:
@@ -439,10 +370,7 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.authdev1.dev.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "skwdHH2y6ERjJWTPSoAFbSt8lX04OgtI"
@@ -462,10 +390,7 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.authdev2.dev.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "rPEUe0hRrHqf0i0es1gYjKxE5ceGN7VK"
@@ -480,10 +405,7 @@ Mappings:
       DeviceIntelligenceEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.dev.account.gov.uk" # Note: Authdev3 is directly integrated with orch
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: ""
@@ -511,10 +433,7 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.dev.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "J3tedNRsfssnsf4STuc2NNIV1C1gdxBB"
@@ -543,10 +462,7 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.build.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "Ykg9fGyY76On4e8tPvFabK5BIl65EkGH"
@@ -582,10 +498,7 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       OrchApiBaseUrl: "https://oidc.staging.account.gov.uk"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "EB2EC91OpyzuhI7C2nw1aiEK2q8,3NKFv679oYlMdyrhKErrTGbzBy2h8rrd,nsR2wZ7EebJ2VOzE1LUa9iAVadunWQP3,EMGmY82k-92QSakDl_9keKDFmZY" # mobile sts, rp-stub, perf-test client, home client
@@ -616,10 +529,7 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.integration.account.gov.uk"
       PrivacyNoticeRedirectEnabled: "Yes"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       EnableCloudwatchMetrics: "No"
       PasskeyPromptClientAllowList: ""
       PasskeyPromptClientDenyList: ""
@@ -651,10 +561,7 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.account.gov.uk"
       PrivacyNoticeRedirectEnabled: "Yes"
       UseRebrand: "Yes"
-      SupportPasskeyUsage: "Yes"
-      SupportPasskeyRegistration: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "No"
       PasskeyPromptClientAllowList: ""
@@ -1193,10 +1100,6 @@ Resources:
               Value: !If [PrivacyNoticeRedirectEnabled, "1", "0"]
             - Name: USE_REBRAND
               Value: !If [UseRebrand, "1", "0"]
-            - Name: SUPPORT_PASSKEY_USAGE
-              Value: !If [SupportPasskeyUsage, "1", "0"]
-            - Name: SUPPORT_PASSKEY_REGISTRATION
-              Value: !If [SupportPasskeyRegistration, "1", "0"]
             - Name: PASSKEY_PROMPT_CLIENT_ALLOW_LIST
               Value: !FindInMap
                 - EnvironmentConfiguration
@@ -1213,8 +1116,6 @@ Resources:
                   - !Ref SubEnvironment
                   - !Ref Environment
                 - PasskeyPromptClientDenyList
-            - Name: ENABLE_PASSKEY_CONTACT_FORM
-              Value: !If [EnablePasskeyContactForm, "1", "0"]
             - Name: SUPPORT_NEW_INTERNATIONAL_SMS
               Value: !If [SupportNewInternationalSms, "1", "0"]
             - Name: SUPPORT_SELF_SERVE_ACCOUNT_DELETION

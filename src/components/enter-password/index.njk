@@ -7,7 +7,7 @@
 {% if isReauthJourney === false or isReauthJourney === "false" %}
     {% set showBack = true %}
 {% endif %}
-{% if (supportPasskeyUsage or supportPasskeyRegistration) and goBackHistory | length > 0 %}
+{% if goBackHistory | length > 0 %}
     {% set hrefBack = goBackHistory | last  %}
 {% else %}
     {% set hrefBack = 'enter-email' %}

@@ -46,14 +46,6 @@ describe("Integration::enter email", () => {
               req.session.user.reauthenticate = "12345";
             }
 
-            if (process.env.SUPPORT_PASSKEY_USAGE === "1") {
-              res.locals.supportPasskeyUsage = true;
-            }
-
-            if (process.env.SUPPORT_PASSKEY_REGISTRATION === "1") {
-              res.locals.supportPasskeyRegistration = true;
-            }
-
             req.session.client = {
               redirectUri: REDIRECT_URI,
             };
@@ -79,8 +71,6 @@ describe("Integration::enter email", () => {
     sinon.restore(); // Restore all stubs before each test
     process.env.SUPPORT_REAUTHENTICATION = "0";
     process.env.TEST_SETUP_REAUTH_SESSION = "0";
-    process.env.SUPPORT_PASSKEY_USAGE = "0";
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "0";
   });
 
   afterEach(() => {
@@ -202,10 +192,7 @@ describe("Integration::enter email", () => {
       .expect(302);
   });
 
-  it("should redirect to /enter-password and save enter-email in goBackHistory when passkeys are enabled", async () => {
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "1";
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
-
+  it("should redirect to /enter-password and save enter-email in goBackHistory", async () => {
     nock(baseApi)
       .post(API_ENDPOINTS.USER_EXISTS)
       .once()
@@ -230,10 +217,7 @@ describe("Integration::enter email", () => {
     ]);
   });
 
-  it("should redirect to /sign-in-passkey and save enter-email in goBackHistory when passkeys are enabled and hasActivePasskey is true", async () => {
-    process.env.SUPPORT_PASSKEY_REGISTRATION = "1";
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
-
+  it("should redirect to /sign-in-passkey and save enter-email in goBackHistory when hasActivePasskey is true", async () => {
     nock(baseApi)
       .post(API_ENDPOINTS.USER_EXISTS)
       .once()

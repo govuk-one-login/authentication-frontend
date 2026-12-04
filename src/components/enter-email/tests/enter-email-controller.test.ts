@@ -519,28 +519,21 @@ describe("enter email controller", () => {
       req.body.email = email;
     });
 
-    const FEATURE_FLAG_VALUES = [true, false];
-    FEATURE_FLAG_VALUES.forEach((featureFlagValue) => {
-      it(`should redirect to /enter-password when account exists with no passkey and passkey feature flag is ${featureFlagValue}`, async () => {
-        res.locals.supportPasskeyUsage = featureFlagValue;
-        req.session.user.browserSupportsWebAuthn = true;
-        const fakeService: EnterEmailServiceInterface = {
-          userExists: sinon.fake.returns({
-            success: true,
-            data: { doesUserExist: true, hasActivePasskey: false },
-          }),
-        } as unknown as EnterEmailServiceInterface;
+    it(`should redirect to /enter-password when account exists with no passkey`, async () => {
+      req.session.user.browserSupportsWebAuthn = true;
+      const fakeService: EnterEmailServiceInterface = {
+        userExists: sinon.fake.returns({
+          success: true,
+          data: { doesUserExist: true, hasActivePasskey: false },
+        }),
+      } as unknown as EnterEmailServiceInterface;
 
-        await enterEmailCreatePost(fakeService)(
-          req as Request,
-          res as Response
-        );
+      await enterEmailCreatePost(fakeService)(req as Request, res as Response);
 
-        expect(fakeService.userExists).to.have.been.calledOnce;
-        expect(res.redirect).to.have.calledWith(
-          PATH_NAMES.ENTER_PASSWORD_ACCOUNT_EXISTS
-        );
-      });
+      expect(fakeService.userExists).to.have.been.calledOnce;
+      expect(res.redirect).to.have.calledWith(
+        PATH_NAMES.ENTER_PASSWORD_ACCOUNT_EXISTS
+      );
     });
 
     passkeysSupportedValues.forEach((testInput) => {
@@ -565,8 +558,7 @@ describe("enter email controller", () => {
       });
     });
 
-    it("should redirect to /account-exists when account exists with a passkey", async () => {
-      res.locals.supportPasskeyUsage = true;
+    it("should redirect to /account-exists-with-passkey when account exists with a passkey", async () => {
       req.body.browserSupportsWebAuthn = "true";
       const fakeService: EnterEmailServiceInterface = {
         userExists: sinon.fake.returns({
@@ -584,26 +576,7 @@ describe("enter email controller", () => {
     });
 
     it("should redirect to /enter-password when account exists with a passkey but browser does not support webAuthN", async () => {
-      res.locals.supportPasskeyUsage = true;
       req.session.user.browserSupportsWebAuthn = false;
-      const fakeService: EnterEmailServiceInterface = {
-        userExists: sinon.fake.returns({
-          success: true,
-          data: { doesUserExist: true, hasActivePasskey: true },
-        }),
-      } as unknown as EnterEmailServiceInterface;
-
-      await enterEmailCreatePost(fakeService)(req as Request, res as Response);
-
-      expect(fakeService.userExists).to.have.been.calledOnce;
-      expect(res.redirect).to.have.calledWith(
-        PATH_NAMES.ENTER_PASSWORD_ACCOUNT_EXISTS
-      );
-    });
-
-    it("should redirect to /enter-password when account exists with a passkey but support passkey usage feature flag turned off", async () => {
-      res.locals.supportPasskeyUsage = false;
-      req.session.user.browserSupportsWebAuthn = true;
       const fakeService: EnterEmailServiceInterface = {
         userExists: sinon.fake.returns({
           success: true,

@@ -1,20 +1,13 @@
-import type { Request, Response } from "express";
+import type { Request } from "express";
 import {
   getPasskeyRolloutPercentage,
   getPasskeyPromptClientDenyList,
 } from "../config.js";
 
-export function shouldPromptToRegisterPasskey(
-  req: Request,
-  res: Response
-): boolean {
+export function shouldPromptToRegisterPasskey(req: Request): boolean {
   const { user } = req.session;
   const userHasActivePasskeyOrUnknown = user?.hasActivePasskey !== false;
 
-  if (!res.locals.supportPasskeyRegistration) {
-    req.log.info("Passkey registration not enabled, skipping passkey prompt");
-    return false;
-  }
   if (!user.isInPasskeyPhasedRollout) {
     req.log.info("User not in passkey phased rollout, skipping passkey prompt");
     return false;
@@ -76,14 +69,10 @@ export function shouldPromptToRegisterPasskey(
   return true;
 }
 
-export function shouldPromptToSignInWithPasskey(
-  req: Request,
-  res: Response
-): boolean {
+export function shouldPromptToSignInWithPasskey(req: Request): boolean {
   return (
     req.session.user?.browserSupportsWebAuthn === true &&
-    req.session.user?.hasActivePasskey === true &&
-    res.locals.supportPasskeyUsage === true
+    req.session.user?.hasActivePasskey === true
   );
 }
 

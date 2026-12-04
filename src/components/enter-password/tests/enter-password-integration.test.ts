@@ -45,12 +45,10 @@ describe("Integration::enter password", () => {
               journey: getPermittedJourneyForPath(PATH_NAMES.ENTER_PASSWORD),
             };
 
-            if (process.env.SUPPORT_PASSKEY_USAGE === "1") {
-              req.session.user.journey.goBackHistory = [
-                PATH_NAMES.ENTER_EMAIL_SIGN_IN,
-              ];
-              req.session.user.journey.nextPath = PATH_NAMES.ENTER_PASSWORD;
-            }
+            req.session.user.journey.goBackHistory = [
+              PATH_NAMES.ENTER_EMAIL_SIGN_IN,
+            ];
+            req.session.user.journey.nextPath = PATH_NAMES.ENTER_PASSWORD;
 
             if (process.env.TEST_MFA_JOURNEY === "1") {
               req.session.user.isMfaRequired = true;
@@ -318,8 +316,7 @@ describe("Integration::enter password", () => {
       .expect(302);
   });
 
-  it("should redirect to /enter-email using goBackHistory when passkeys enabled and user clicked back", async () => {
-    process.env.SUPPORT_PASSKEY_USAGE = "1";
+  it("should redirect to /enter-email using goBackHistory when user clicked back", async () => {
     await request(app).get(ENDPOINT).expect(200);
 
     expect(capturedSession.user.journey.goBackHistory).to.deep.equal([

@@ -27,7 +27,7 @@ describe("go-back-history", () => {
           goBackHistory: [],
         },
       };
-      const res = mockResponse({ locals: { supportPasskeyUsage: true } });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
@@ -39,27 +39,6 @@ describe("go-back-history", () => {
       expect(result).to.deep.equal(["/enter-email"]);
     });
 
-    it("should not append when passkeys disabled even if transition is reversible", () => {
-      const req = createMockRequest("/enter-password");
-      req.session.user = {
-        journey: {
-          nextPath: "/enter-email",
-          optionalPaths: [],
-          goBackHistory: [],
-        },
-      };
-      const res = mockResponse({ locals: {} });
-
-      const result = getGoBackHistoryForTransition(
-        req,
-        res,
-        "/enter-email",
-        createNextState([{ meta: { reversible: true } }])
-      );
-
-      expect(result).to.deep.equal([]);
-    });
-
     it("should not append when any transition in the array is not reversible", () => {
       const req = createMockRequest("/enter-password");
       req.session.user = {
@@ -69,9 +48,7 @@ describe("go-back-history", () => {
           goBackHistory: [],
         },
       };
-      const res = mockResponse({
-        locals: { supportPasskeyRegistration: true },
-      });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
@@ -95,7 +72,7 @@ describe("go-back-history", () => {
           goBackHistory: [],
         },
       };
-      const res = mockResponse({ locals: { supportPasskeyUsage: true } });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
@@ -116,7 +93,7 @@ describe("go-back-history", () => {
           goBackHistory: ["/sign-in-or-create"],
         },
       };
-      const res = mockResponse({ locals: { supportPasskeyUsage: true } });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
@@ -128,58 +105,6 @@ describe("go-back-history", () => {
       expect(result).to.deep.equal(["/sign-in-or-create", "/enter-email"]);
     });
 
-    it("should treat supportPasskeyRegistration as passkeys enabled", () => {
-      const req = createMockRequest("/enter-password");
-      req.session.user = {
-        journey: {
-          nextPath: "/enter-email",
-          optionalPaths: [],
-          goBackHistory: [],
-        },
-      };
-      const res = mockResponse({
-        locals: {
-          supportPasskeyRegistration: true,
-          supportPasskeyUsage: false,
-        },
-      });
-
-      const result = getGoBackHistoryForTransition(
-        req,
-        res,
-        "/enter-email",
-        createNextState([{ meta: { reversible: true } }])
-      );
-
-      expect(result).to.deep.equal(["/enter-email"]);
-    });
-
-    it("should treat supportPasskeyUsage as passkeys enabled", () => {
-      const req = createMockRequest("/enter-password");
-      req.session.user = {
-        journey: {
-          nextPath: "/enter-email",
-          optionalPaths: [],
-          goBackHistory: [],
-        },
-      };
-      const res = mockResponse({
-        locals: {
-          supportPasskeyRegistration: false,
-          supportPasskeyUsage: true,
-        },
-      });
-
-      const result = getGoBackHistoryForTransition(
-        req,
-        res,
-        "/enter-email",
-        createNextState([{ meta: { reversible: true } }])
-      );
-
-      expect(result).to.deep.equal(["/enter-email"]);
-    });
-
     it("should not append when transitions array is empty", () => {
       const req = createMockRequest("/enter-password");
       req.session.user = {
@@ -189,7 +114,7 @@ describe("go-back-history", () => {
           goBackHistory: [],
         },
       };
-      const res = mockResponse({ locals: { supportPasskeyUsage: true } });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
@@ -210,7 +135,7 @@ describe("go-back-history", () => {
           goBackHistory: ["/enter-email", "/enter-password"],
         },
       };
-      const res = mockResponse({ locals: { supportPasskeyUsage: true } });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
@@ -231,7 +156,7 @@ describe("go-back-history", () => {
           goBackHistory: ["/sign-in-or-create"],
         },
       };
-      const res = mockResponse({ locals: { supportPasskeyUsage: true } });
+      const res = mockResponse();
 
       const result = getGoBackHistoryForTransition(
         req,
