@@ -1,8 +1,5 @@
 import type { Request } from "express";
-import {
-  getPasskeyRolloutPercentage,
-  getPasskeyPromptClientDenyList,
-} from "../config.js";
+import { getPasskeyRolloutPercentage } from "../config.js";
 
 export function shouldPromptToRegisterPasskey(req: Request): boolean {
   const { user } = req.session;
@@ -42,12 +39,6 @@ export function shouldPromptToRegisterPasskey(req: Request): boolean {
     );
     return false;
   }
-  if (!isPromptableRPClientID(req.session.client.rpClientId)) {
-    req.log.info(
-      "Relying party is on the passkey prompt deny list, skipping passkey prompt"
-    );
-    return false;
-  }
   if (!userHasLoggedInWithPasswordAnd2Fa(req)) {
     req.log.info(
       "User has not signed in with a password and 2FA, skipping passkey prompt"
@@ -82,10 +73,6 @@ export function isInPasskeyPhasedRollout(req: Request): boolean {
 
   const randomPercentage = Math.random() * 100;
   return randomPercentage <= passkeyRolloutPercentage;
-}
-
-function isPromptableRPClientID(rpClientId: string) {
-  return !getPasskeyPromptClientDenyList().includes(rpClientId);
 }
 
 function userHasBeenOnPasswordResetJourney(req: Request) {

@@ -15,7 +15,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -26,7 +25,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: null,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -37,7 +35,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: false,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -48,7 +45,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: true,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -59,18 +55,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: true,
-          rpClientId: "invalid-rp-client-id",
-          backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          accountInterventionAppliedDuringPasskeyRegistration: false,
-        },
-        expected: false,
-      },
-      {
-        conditions: {
-          browserSupportsWebAuthn: true,
-          hasActivePasskey: false,
-          hasSkippedPasskeyRegistration: false,
-          rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -82,18 +66,6 @@ describe("passkeys helper", () => {
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
           reauthenticate: "12345",
-          rpClientId: "invalid-rp-client-id",
-          backendIndicatesPasskeyPromptShouldBeSkipped: false,
-          accountInterventionAppliedDuringPasskeyRegistration: false,
-        },
-        expected: false,
-      },
-      {
-        conditions: {
-          browserSupportsWebAuthn: true,
-          hasActivePasskey: false,
-          hasSkippedPasskeyRegistration: false,
-          rpClientId: "invalid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -104,7 +76,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: null,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -115,7 +86,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: true,
           accountInterventionAppliedDuringPasskeyRegistration: false,
         },
@@ -126,7 +96,6 @@ describe("passkeys helper", () => {
           browserSupportsWebAuthn: true,
           hasActivePasskey: false,
           hasSkippedPasskeyRegistration: false,
-          rpClientId: "valid-rp-client-id",
           backendIndicatesPasskeyPromptShouldBeSkipped: false,
           accountInterventionAppliedDuringPasskeyRegistration: true,
         },
@@ -156,66 +125,10 @@ describe("passkeys helper", () => {
               isMfaRequired: true,
               isUpliftRequired: false,
             },
-            client: {
-              rpClientId: conditions.rpClientId,
-            },
           },
         });
 
         expect(shouldPromptToRegisterPasskey(req)).to.eq(expected);
-      });
-    });
-
-    describe("shouldPromptToRegisterPasskeyDependingOnDenylist", () => {
-      const testCases = [
-        {
-          description: "rpClientId is on the deny list",
-          denyList: "an-rp-client-id",
-          expected: false,
-        },
-        {
-          description: "rpClientId is on the deny list with multiple entries",
-          denyList: "other-client-id,an-rp-client-id,another-client-id",
-          expected: false,
-        },
-        {
-          description: "rpClientId is not on the deny list",
-          denyList: "some-other-client-id",
-          expected: true,
-        },
-        {
-          description: "denyList is empty",
-          denyList: "",
-          expected: true,
-        },
-      ];
-
-      testCases.forEach(({ description, denyList, expected }, index) => {
-        it(`[${index}] should return ${expected} when ${description}`, () => {
-          process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST = denyList;
-
-          const req = createMockRequest("", {
-            session: {
-              user: {
-                browserSupportsWebAuthn: true,
-                hasActivePasskey: false,
-                hasSkippedPasskeyRegistration: false,
-                backendIndicatesPasskeyPromptShouldBeSkipped: false,
-                reauthenticate: false,
-                isMfaRequired: true,
-                isUpliftRequired: false,
-                isPasswordResetJourney: false,
-                withinForcedPasswordResetJourney: false,
-                isCommonPasswordResetJourney: false,
-              },
-              client: {
-                rpClientId: "an-rp-client-id",
-              },
-            },
-          });
-
-          expect(shouldPromptToRegisterPasskey(req)).to.eq(expected);
-        });
       });
     });
 
@@ -279,9 +192,6 @@ describe("passkeys helper", () => {
                 withinForcedPasswordResetJourney,
                 isCommonPasswordResetJourney,
               },
-              client: {
-                rpClientId: "valid-rp-client-id",
-              },
             },
           });
 
@@ -330,9 +240,6 @@ describe("passkeys helper", () => {
                 isPasswordResetJourney: false,
                 withinForcedPasswordResetJourney: false,
                 isCommonPasswordResetJourney: false,
-              },
-              client: {
-                rpClientId: "valid-rp-client-id",
               },
             },
           });
