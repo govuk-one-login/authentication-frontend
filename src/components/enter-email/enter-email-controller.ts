@@ -68,8 +68,7 @@ async function getExistingUserAndPopulateSessionData(
     email,
     clientSessionId,
     persistentSessionId,
-    req,
-    res.locals.supportPasskeyUsage === true
+    req
   );
 
   if (!result.success) {

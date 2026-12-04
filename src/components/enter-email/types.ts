@@ -25,7 +25,6 @@ export interface EnterEmailServiceInterface {
     emailAddress: string,
     clientSessionId: string,
     persistentSessionId: string,
-    req: Request,
-    supportPasskeyUsage?: boolean
+    req: Request
   ) => Promise<ApiResponseResult<UserExists>>;
 }
