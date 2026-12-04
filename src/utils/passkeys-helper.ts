@@ -1,5 +1,4 @@
 import type { Request } from "express";
-import { getPasskeyRolloutPercentage } from "../config.js";
 
 export function shouldPromptToRegisterPasskey(req: Request): boolean {
   const { user } = req.session;
