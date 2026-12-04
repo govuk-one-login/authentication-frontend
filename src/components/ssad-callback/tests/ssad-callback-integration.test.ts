@@ -23,7 +23,14 @@ const accountDeleteOutcome = (success: boolean, actions: unknown[] = []) => ({
 const accountDeleteFailure = (description: string) =>
   accountDeleteOutcome(false, [
     {
-      action: "account-delete",
+      action: "some-completed-action",
+      startedAt: 1,
+      completedAt: 1,
+      success: true,
+      details: {},
+    },
+    {
+      action: "temp-account-delete-action",
       startedAt: 1,
       completedAt: 1,
       success: false,

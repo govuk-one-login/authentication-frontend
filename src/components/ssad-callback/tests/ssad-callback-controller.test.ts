@@ -24,10 +24,19 @@ const amcOutcome = (
   actions,
 });
 
+const completedAction = {
+  action: "some-completed-action",
+  startedAt: 1,
+  completedAt: 1,
+  success: true,
+  details: {},
+};
+
 const accountDeleteFailure = (description: string) =>
   amcOutcome("account-delete", false, [
+    completedAction,
     {
-      action: "account-delete",
+      action: "temp-account-delete-action",
       startedAt: 1,
       completedAt: 1,
       success: false,
@@ -147,11 +156,11 @@ describe("ssad-callback-controller", () => {
     expect(res.redirect).not.to.have.been.called;
   });
 
-  it("should raise error when AMC returns no account-delete action", async () => {
+  it("should raise error when AMC returns no failed action", async () => {
     req.session.user.mfaMethodType = MFA_METHOD_TYPE.SMS;
     const fakeService = createMockService(
       true,
-      amcOutcome("account-delete", false)
+      amcOutcome("account-delete", false, [completedAction])
     );
 
     await assert.rejects(
