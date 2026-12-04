@@ -37,7 +37,6 @@ import {
 import type { Claims } from "./claims-config.js";
 import { isReauth, isUpliftRequired } from "../../utils/request.js";
 import { LocalDecryptionService } from "./local-decryption-service.js";
-import { isInPasskeyPhasedRollout } from "../../utils/passkeys-helper.js";
 import { CloudwatchMetric, incrementCounter } from "../../utils/metrics.js";
 
 const decryptionService =
@@ -198,8 +197,6 @@ export function authorizeGet(
     const faceToFaceRpGoogleAnalyticsParamValue = sanitize(
       req.query[faceToFaceRpGoogleAnalyticsParamKey] as string
     );
-
-    req.session.user.isInPasskeyPhasedRollout = isInPasskeyPhasedRollout(req);
 
     return res.redirect(
       appendQueryParamIfHasValue(
