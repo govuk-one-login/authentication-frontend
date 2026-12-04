@@ -210,7 +210,3 @@ export function getAuthJwksUrl(): string {
 export function getJwksCacheExpiry(): number {
   return Number(process.env.AUTH_JWKS_CACHE_EXPIRY) || 300000;
 }
-
-export function getPasskeyRolloutPercentage(): number {
-  return Number(process.env.PASSKEY_ROLLOUT_PERCENTAGE) || 0;
-}
