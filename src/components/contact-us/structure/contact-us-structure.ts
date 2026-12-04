@@ -1,5 +1,4 @@
 import { CONTACT_US_THEMES } from "../../../app.constants.js";
-import { enablePasskeyContactForm } from "../../../config.js";
 
 export type ContactFormStructure = Map<string, Theme>;
 
@@ -146,7 +145,6 @@ export const CONTACT_FORM_STRUCTURE: ContactFormStructure = new Map([
               hintTextKey:
                 "pages.contactUsFurtherInformation.signingIn.section1.radio8Hint",
             },
-            isHidden: () => !enablePasskeyContactForm(),
           },
         ],
         [

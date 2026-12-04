@@ -322,29 +322,6 @@ Conditions:
                 ]
               - "Yes"
 
-  EnablePasskeyContactForm:
-    Fn::Or:
-      - Fn::And:
-          - !Condition UseSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                EnvironmentConfiguration,
-                !Ref SubEnvironment,
-                EnablePasskeyContactForm,
-                DefaultValue: "No",
-              ]
-              - "Yes"
-      - Fn::And:
-          - !Condition NotSubEnvironment
-          - Fn::Equals:
-              - !FindInMap [
-                EnvironmentConfiguration,
-                !Ref Environment,
-                EnablePasskeyContactForm,
-                DefaultValue: "No",
-              ]
-              - "Yes"
-
   EnableCloudwatchMetrics:
     Fn::Or:
       - Fn::And:
@@ -394,7 +371,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.authdev1.dev.account.gov.uk"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "skwdHH2y6ERjJWTPSoAFbSt8lX04OgtI"
@@ -415,7 +391,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.authdev2.dev.account.gov.uk"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "rPEUe0hRrHqf0i0es1gYjKxE5ceGN7VK"
@@ -431,7 +406,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.dev.account.gov.uk" # Note: Authdev3 is directly integrated with orch
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: ""
@@ -460,7 +434,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.dev.account.gov.uk"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "J3tedNRsfssnsf4STuc2NNIV1C1gdxBB"
@@ -490,7 +463,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.build.account.gov.uk"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "Ykg9fGyY76On4e8tPvFabK5BIl65EkGH"
@@ -527,7 +499,6 @@ Mappings:
       OrchApiBaseUrl: "https://oidc.staging.account.gov.uk"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       PasskeyPromptClientAllowList: "EB2EC91OpyzuhI7C2nw1aiEK2q8,3NKFv679oYlMdyrhKErrTGbzBy2h8rrd,nsR2wZ7EebJ2VOzE1LUa9iAVadunWQP3,EMGmY82k-92QSakDl_9keKDFmZY" # mobile sts, rp-stub, perf-test client, home client
@@ -559,7 +530,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       EnableCloudwatchMetrics: "No"
       PasskeyPromptClientAllowList: ""
       PasskeyPromptClientDenyList: ""
@@ -592,7 +562,6 @@ Mappings:
       PrivacyNoticeRedirectEnabled: "Yes"
       UseRebrand: "Yes"
       SupportNewInternationalSms: "No"
-      EnablePasskeyContactForm: "Yes"
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "No"
       PasskeyPromptClientAllowList: ""
@@ -1147,8 +1116,6 @@ Resources:
                   - !Ref SubEnvironment
                   - !Ref Environment
                 - PasskeyPromptClientDenyList
-            - Name: ENABLE_PASSKEY_CONTACT_FORM
-              Value: !If [EnablePasskeyContactForm, "1", "0"]
             - Name: SUPPORT_NEW_INTERNATIONAL_SMS
               Value: !If [SupportNewInternationalSms, "1", "0"]
             - Name: SUPPORT_SELF_SERVE_ACCOUNT_DELETION
