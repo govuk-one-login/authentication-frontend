@@ -14,6 +14,7 @@ import { BadRequestError } from "../../../utils/error.js";
 import { commonVariables } from "../../../../test/helpers/common-test-variables.js";
 import { strict as assert } from "assert";
 import { describe } from "mocha";
+import { accountInterventionsFakeHelper } from "../../../../test/helpers/account-interventions-helpers.js";
 
 const reverificationResultService = (status: number, data: object) => {
   return {
@@ -86,10 +87,17 @@ describe("ipv callback controller", () => {
         200,
         reverificationSuccessData
       );
-      await ipvCallbackGet(fakeServiceReturningSuccess)(
-        req as Request,
-        res as Response
-      );
+      const fakeInterventionsService = accountInterventionsFakeHelper({
+        passwordResetRequired: false,
+        blocked: false,
+        temporarilySuspended: false,
+        reproveIdentity: false,
+      });
+
+      await ipvCallbackGet(
+        fakeServiceReturningSuccess,
+        fakeInterventionsService
+      )(req as Request, res as Response);
 
       expect(
         fakeServiceReturningSuccess.getReverificationResult
@@ -147,8 +155,17 @@ describe("ipv callback controller", () => {
             200,
             reverificationResultFailureData(errorCode)
           );
+          const fakeInterventionsService = accountInterventionsFakeHelper({
+            passwordResetRequired: false,
+            blocked: false,
+            temporarilySuspended: false,
+            reproveIdentity: false,
+          });
 
-          await ipvCallbackGet(fakeService)(req as Request, res as Response);
+          await ipvCallbackGet(fakeService, fakeInterventionsService)(
+            req as Request,
+            res as Response
+          );
 
           expect(req.session.user.isAccountRecoveryJourney).to.equal(false);
           expect(res.redirect).to.be.calledWith(expectedPath);
@@ -177,12 +194,72 @@ describe("ipv callback controller", () => {
             200,
             reverificationResultFailureData(errorCode)
           );
+          const fakeInterventionsService = accountInterventionsFakeHelper({
+            passwordResetRequired: false,
+            blocked: false,
+            temporarilySuspended: false,
+            reproveIdentity: false,
+          });
 
-          await ipvCallbackGet(fakeService)(req as Request, res as Response);
+          await ipvCallbackGet(fakeService, fakeInterventionsService)(
+            req as Request,
+            res as Response
+          );
 
           expect(res.redirect).to.be.calledWith(expectedPath);
         });
       });
+    });
+
+    it("get should redirect to /cannot-change-security-codes-no-identity-delete when error is no_identity_available and there is a reset password intervention and self-serve account deletion is supported", async () => {
+      process.env.SUPPORT_SELF_SERVE_ACCOUNT_DELETION = "1";
+
+      const fakeService = reverificationResultService(
+        200,
+        reverificationResultFailureData("no_identity_available")
+      );
+      const fakeInterventionsService = accountInterventionsFakeHelper({
+        passwordResetRequired: true,
+        blocked: false,
+        temporarilySuspended: false,
+        reproveIdentity: false,
+      });
+
+      await ipvCallbackGet(fakeService, fakeInterventionsService)(
+        req as Request,
+        res as Response
+      );
+
+      expect(res.redirect).to.be.calledWith(
+        PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE
+      );
+    });
+
+    it("get should redirect to /cannot-change-security-codes and not call account interventions when error is no_identity_available but ssad is not supported", async () => {
+      process.env.SUPPORT_SELF_SERVE_ACCOUNT_DELETION = "0";
+
+      const fakeService = reverificationResultService(
+        200,
+        reverificationResultFailureData("no_identity_available")
+      );
+      const fakeInterventionsService = accountInterventionsFakeHelper({
+        passwordResetRequired: true,
+        blocked: false,
+        temporarilySuspended: false,
+        reproveIdentity: false,
+      });
+
+      await ipvCallbackGet(fakeService, fakeInterventionsService)(
+        req as Request,
+        res as Response
+      );
+
+      expect(req.session.user.isAccountRecoveryJourney).to.equal(false);
+      expect(fakeInterventionsService.accountInterventionStatus).to.not.have
+        .been.called;
+      expect(res.redirect).to.be.calledWith(
+        PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES
+      );
     });
 
     it(`get should raise error when result is successful but failure code is invalid`, async () => {
