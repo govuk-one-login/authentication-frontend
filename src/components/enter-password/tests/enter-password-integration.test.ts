@@ -318,7 +318,7 @@ describe("Integration::enter password", () => {
       .expect(302);
   });
 
-  it("should redirect to /enter-email using goBackHistory when passkeys enabled and user clicked back", async () => {
+  it("should redirect to /enter-email using goBackHistory when user clicked back", async () => {
     process.env.SUPPORT_PASSKEY_USAGE = "1";
     await request(app).get(ENDPOINT).expect(200);
 

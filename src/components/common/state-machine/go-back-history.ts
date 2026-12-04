@@ -20,11 +20,9 @@ export function getGoBackHistoryForTransition(
     return [];
   }
 
-  const passkeysEnabled =
-    res.locals.supportPasskeyRegistration || res.locals.supportPasskeyUsage;
   const currentGoBackHistory = req.session.user?.journey?.goBackHistory ?? [];
 
-  if (!passkeysEnabled || !isReversibleTransition(nextState)) {
+  if (!isReversibleTransition(nextState)) {
     return currentGoBackHistory;
   }
 
