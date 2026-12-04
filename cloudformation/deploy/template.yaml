@@ -373,7 +373,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyRolloutPercentage: 100
     authdev2:
       cloudfrontDistributionStackName: "authdev2-cloudfront"
       frontendApiBaseUrl: https://nw0dah7bxk.execute-api.eu-west-2.amazonaws.com/authdev2/
@@ -391,7 +390,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyRolloutPercentage: 100
     authdev3:
       cloudfrontDistributionStackName: "authdev3-cloudfront"
       frontendApiBaseUrl: https://y3s69ubaz5.execute-api.eu-west-2.amazonaws.com/authdev3/
@@ -404,7 +402,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
-      PasskeyRolloutPercentage: 100
     dev:
       DeployServiceDownPage: "Yes"
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
@@ -431,7 +428,6 @@ Mappings:
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       serviceDownPageRegistry: "975050272416.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-w62weogzsdkb"
-      PasskeyRolloutPercentage: 100
     build:
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       DeployServiceDownPage: "Yes"
@@ -458,7 +454,6 @@ Mappings:
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "Yes"
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
-      PasskeyRolloutPercentage: 100
     staging:
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
       DeployServiceDownPage: "Yes"
@@ -492,7 +487,6 @@ Mappings:
       SupportSelfServeAccountDeletion: "Yes"
       EnableCloudwatchMetrics: "Yes"
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
-      PasskeyRolloutPercentage: 100
     integration:
       DeployServiceDownPage: "Yes"
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceNonProductionVariables
@@ -520,7 +514,6 @@ Mappings:
       SupportNewInternationalSms: "No"
       EnableCloudwatchMetrics: "No"
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
-      PasskeyRolloutPercentage: 100
     production:
       DeployServiceDownPage: "Yes"
       dynatraceSecretArn: arn:aws:secretsmanager:eu-west-2:216552277552:secret:DynatraceProductionVariables
@@ -551,7 +544,6 @@ Mappings:
       SupportSelfServeAccountDeletion: "No"
       EnableCloudwatchMetrics: "No"
       serviceDownPageRegistry: "058264536367.dkr.ecr.eu-west-2.amazonaws.com/service-down-page-image-repository-containerrepository-5mf9vzblyt5l"
-      PasskeyRolloutPercentage: 100
 
   # /acceptance-tests/{env}}/CUCUMBER_FILTER_TAGS
   AcceptanceTestTags:
@@ -1090,17 +1082,6 @@ Resources:
               Value: !If [SupportSelfServeAccountDeletion, "1", "0"]
             - Name: ENABLE_CLOUDWATCH_METRICS
               Value: !If [EnableCloudwatchMetrics, "1", "0"]
-            - Name: PASSKEY_ROLLOUT_PERCENTAGE
-              Value:
-                !FindInMap [
-                  EnvironmentConfiguration,
-                  !If [
-                    UseSubEnvironment,
-                    !Ref SubEnvironment,
-                    !Ref Environment,
-                  ],
-                  PasskeyRolloutPercentage,
-                ]
 
           Secrets:
             - Name: API_KEY
