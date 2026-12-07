@@ -155,7 +155,8 @@
     "proxy-addr": ">=2.0.8",
     "shell-quote": ">=1.11.0",
     "follow-redirects": ">=1.16.2",
-    "cross-spawn": ">=7.1.0"
+    "cross-spawn": ">=7.1.0",
+    "glob": ">=14.0.8"
   },
   "resolutions": {
     "minimist": "1.2.6",
