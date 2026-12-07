@@ -15,9 +15,6 @@ import {
   getDefaultChannel,
   showTestBanner,
   getAccountDomain,
-  getPasskeyPromptClientAllowList,
-  getPasskeyPromptClientDenyList,
-  getPasskeyRolloutPercentage,
 } from "../../src/config.js";
 import { CHANNEL } from "../../src/app.constants.js";
 
@@ -38,8 +35,6 @@ describe("config", () => {
     delete process.env.DEFAULT_CHANNEL;
     delete process.env.APP_ENV;
     delete process.env.SERVICE_DOMAIN;
-    delete process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST;
-    delete process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST;
   });
 
   describe("boolean flag methods", () => {
@@ -178,79 +173,5 @@ describe("config", () => {
         });
       }
     );
-  });
-
-  describe("getPasskeyPromptClientAllowList", () => {
-    [
-      {
-        input: "client1,client2,client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      {
-        input: "client1 , client2 , client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      { input: "single-client", expected: ["single-client"] },
-    ].forEach(({ input, expected }) => {
-      it(`should return ${JSON.stringify(expected)} when set to '${input}'`, () => {
-        process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST = input;
-        expect(getPasskeyPromptClientAllowList()).to.deep.equal(expected);
-      });
-    });
-
-    it("should return empty array when not set", () => {
-      delete process.env.PASSKEY_PROMPT_CLIENT_ALLOW_LIST;
-      expect(getPasskeyPromptClientAllowList()).to.deep.equal([]);
-    });
-  });
-
-  describe("getPasskeyRolloutPercentage", () => {
-    [
-      {
-        passkeyRolloutPercentage: "50",
-        expected: 50,
-      },
-      {
-        passkeyRolloutPercentage: null,
-        expected: 0,
-      },
-      {
-        passkeyRolloutPercentage: undefined,
-        expected: 0,
-      },
-      {
-        passkeyRolloutPercentage: "100",
-        expected: 100,
-      },
-    ].forEach(({ passkeyRolloutPercentage, expected }) => {
-      it(`should return ${expected} when PASSKEY_ROLLOUT_PERCENTAGE is ${passkeyRolloutPercentage}`, () => {
-        process.env.PASSKEY_ROLLOUT_PERCENTAGE = passkeyRolloutPercentage;
-        expect(getPasskeyRolloutPercentage()).to.equal(expected);
-      });
-    });
-  });
-
-  describe("getPasskeyPromptClientDenyList", () => {
-    [
-      {
-        input: "client1,client2,client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      {
-        input: "client1 , client2 , client3",
-        expected: ["client1", "client2", "client3"],
-      },
-      { input: "single-client", expected: ["single-client"] },
-    ].forEach(({ input, expected }) => {
-      it(`should return ${JSON.stringify(expected)} when set to '${input}'`, () => {
-        process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST = input;
-        expect(getPasskeyPromptClientDenyList()).to.deep.equal(expected);
-      });
-    });
-
-    it("should return empty array when not set", () => {
-      delete process.env.PASSKEY_PROMPT_CLIENT_DENY_LIST;
-      expect(getPasskeyPromptClientDenyList()).to.deep.equal([]);
-    });
   });
 });

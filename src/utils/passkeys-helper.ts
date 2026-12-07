@@ -1,5 +1,4 @@
 import type { Request } from "express";
-import { getPasskeyRolloutPercentage } from "../config.js";
 
 export function shouldPromptToRegisterPasskey(req: Request): boolean {
   const { user } = req.session;
@@ -61,18 +60,6 @@ export function shouldPromptToSignInWithPasskey(req: Request): boolean {
     req.session.user?.browserSupportsWebAuthn === true &&
     req.session.user?.hasActivePasskey === true
   );
-}
-
-export function isInPasskeyPhasedRollout(req: Request): boolean {
-  const passkeyRolloutPercentage = getPasskeyRolloutPercentage();
-
-  if (!passkeyRolloutPercentage) {
-    req.log.info("No passkey rollout percentage configured");
-    return false;
-  }
-
-  const randomPercentage = Math.random() * 100;
-  return randomPercentage <= passkeyRolloutPercentage;
 }
 
 function userHasBeenOnPasswordResetJourney(req: Request) {
