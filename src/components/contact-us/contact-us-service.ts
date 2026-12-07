@@ -53,9 +53,6 @@ export function prepareIdentityDocumentTitle(
     case "passport":
       documentUsedDescription = "Passport";
       break;
-    case "biometricResidencePermit":
-      documentUsedDescription = "Biometric residence permit";
-      break;
     case "drivingLicence":
       documentUsedDescription = "Driving licence";
   }
