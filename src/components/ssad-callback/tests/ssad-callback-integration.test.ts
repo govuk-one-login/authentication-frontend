@@ -20,7 +20,10 @@ const accountDeleteOutcome = (success: boolean, actions: unknown[] = []) => ({
   actions,
 });
 
-const accountDeleteFailure = (description: string) =>
+const accountDeleteFailure = (
+  description: string,
+  accountInterventionsStatus?: { state: object }
+) =>
   accountDeleteOutcome(false, [
     {
       action: "some-completed-action",
@@ -34,7 +37,10 @@ const accountDeleteFailure = (description: string) =>
       startedAt: 1,
       completedAt: 1,
       success: false,
-      details: { error: { code: 1001, description } },
+      details: {
+        error: { code: 1001, description },
+        accountInterventionsStatus,
+      },
     },
   ]);
 
@@ -95,6 +101,34 @@ describe("Integration:: ssad callback", () => {
           .expect(302)
           .expect("Location", expectedPath);
       });
+    });
+  });
+
+  [
+    {
+      state: { blocked: true, suspended: false },
+      expectedPath: PATH_NAMES.UNAVAILABLE_PERMANENT,
+    },
+    {
+      state: { blocked: false, suspended: true },
+      expectedPath: PATH_NAMES.UNAVAILABLE_TEMPORARY,
+    },
+  ].forEach(({ state, expectedPath }) => {
+    it(`should redirect to ${expectedPath} when AMC returns AccountHasInterventions with ${JSON.stringify(state)}`, async () => {
+      nock(baseApi)
+        .post(API_ENDPOINTS.AMC_CALLBACK)
+        .once()
+        .reply(
+          200,
+          accountDeleteFailure("AccountHasInterventions", {
+            state: { ...state, resetPassword: false, reproveIdentity: false },
+          })
+        );
+
+      await request(app)
+        .get(REQUEST_PATH)
+        .expect(302)
+        .expect("Location", expectedPath);
     });
   });
 
