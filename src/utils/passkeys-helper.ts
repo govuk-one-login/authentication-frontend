@@ -1,17 +1,10 @@
 import type { Request } from "express";
-import {
-  getPasskeyRolloutPercentage,
-  getPasskeyPromptClientDenyList,
-} from "../config.js";
+import { getPasskeyRolloutPercentage } from "../config.js";
 
 export function shouldPromptToRegisterPasskey(req: Request): boolean {
   const { user } = req.session;
   const userHasActivePasskeyOrUnknown = user?.hasActivePasskey !== false;
 
-  if (!user.isInPasskeyPhasedRollout) {
-    req.log.info("User not in passkey phased rollout, skipping passkey prompt");
-    return false;
-  }
   if (!user?.browserSupportsWebAuthn) {
     req.log.info(
       "Browser does not support WebAuthn, cannot register a passkey, skipping passkey prompt"
@@ -43,12 +36,6 @@ export function shouldPromptToRegisterPasskey(req: Request): boolean {
   if (userHasBeenOnPasswordResetJourney(req)) {
     req.log.info(
       "User has been on a password reset journey, skipping passkey prompt"
-    );
-    return false;
-  }
-  if (!isPromptableRPClientID(req.session.client.rpClientId)) {
-    req.log.info(
-      "Relying party is on the passkey prompt deny list, skipping passkey prompt"
     );
     return false;
   }
@@ -86,10 +73,6 @@ export function isInPasskeyPhasedRollout(req: Request): boolean {
 
   const randomPercentage = Math.random() * 100;
   return randomPercentage <= passkeyRolloutPercentage;
-}
-
-function isPromptableRPClientID(rpClientId: string) {
-  return !getPasskeyPromptClientDenyList().includes(rpClientId);
 }
 
 function userHasBeenOnPasswordResetJourney(req: Request) {
