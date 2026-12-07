@@ -2,13 +2,16 @@ import type { Request, Response } from "express";
 import type { ExpressRouteFunc } from "../../types.js";
 import type { ReverificationResultInterface } from "./types.js";
 import {
-  isReverificationResultFailedResponse,
   REVERIFICATION_ERROR_CODE,
+  isReverificationResultFailedResponse,
 } from "./types.js";
 import { reverificationResultService } from "./reverification-result-service.js";
 import { BadRequestError } from "../../utils/error.js";
 import { getNextPathAndUpdateJourney } from "../common/state-machine/state-machine-executor.js";
 import { USER_JOURNEY_EVENTS } from "../common/state-machine/state-machine.js";
+import type { AccountInterventionsInterface } from "../account-intervention/types.js";
+import { accountInterventionService } from "../account-intervention/account-intervention-service.js";
+import { shouldOfferSelfServeAccountDeletion } from "../../utils/request.js";
 
 const ERROR_TO_EVENT_MAP = new Map<string, string>();
 ERROR_TO_EVENT_MAP.set(
@@ -29,7 +32,8 @@ ERROR_TO_EVENT_MAP.set(
 );
 
 export function ipvCallbackGet(
-  service: ReverificationResultInterface = reverificationResultService()
+  service: ReverificationResultInterface = reverificationResultService(),
+  accountInterventionsService: AccountInterventionsInterface = accountInterventionService()
 ): ExpressRouteFunc {
   return async function (req: Request, res: Response): Promise<void> {
     const { email } = req.session.user;
@@ -69,10 +73,13 @@ export function ipvCallbackGet(
 
     if (isReverificationResultFailedResponse(result.data)) {
       req.session.user.isAccountRecoveryJourney = false;
-      const event = ERROR_TO_EVENT_MAP.get(result.data.failure_code);
-      if (!event) {
-        throw new Error(result.data.failure_code);
-      }
+
+      const event = await resolveFailureEvent(
+        result.data.failure_code,
+        req,
+        res,
+        accountInterventionsService
+      );
 
       return res.redirect(await getNextPathAndUpdateJourney(req, res, event));
     }
@@ -87,4 +94,39 @@ export function ipvCallbackGet(
       )
     );
   };
+
+  async function resolveFailureEvent(
+    failureCode: string,
+    req: Request,
+    res: Response,
+    accountInterventionsService: AccountInterventionsInterface
+  ): Promise<string> {
+    if (
+      failureCode === REVERIFICATION_ERROR_CODE.NO_IDENTITY_AVAILABLE &&
+      shouldOfferSelfServeAccountDeletion(req)
+    ) {
+      const { email } = req.session.user;
+      const { sessionId, clientSessionId, persistentSessionId } = res.locals;
+
+      const accountInterventionsResponse =
+        await accountInterventionsService.accountInterventionStatus(
+          sessionId,
+          email,
+          clientSessionId,
+          persistentSessionId,
+          req
+        );
+
+      if (accountInterventionsResponse.data.passwordResetRequired) {
+        req.log.info("User not eligible for SSAD");
+        return USER_JOURNEY_EVENTS.RESET_PASSWORD_INTERVENTION_EXISTS;
+      }
+    }
+
+    const event = ERROR_TO_EVENT_MAP.get(failureCode);
+    if (!event) {
+      throw new Error(failureCode);
+    }
+    return event;
+  }
 }

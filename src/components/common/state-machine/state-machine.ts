@@ -85,6 +85,7 @@ const USER_JOURNEY_EVENTS = {
   PASSKEY_VERIFICATION_FAILED: "PASSKEY_VERIFICATION_FAILED",
   SIGN_IN_WITH_PASSKEY: "SIGN_IN_WITH_PASSKEY",
   SIGN_IN_WITHOUT_PASSKEY: "SIGN_IN_WITHOUT_PASSKEY",
+  RESET_PASSWORD_INTERVENTION_EXISTS: "RESET_PASSWORD_INTERVENTION_EXISTS",
 };
 
 export interface AuthStateContext {
@@ -778,6 +779,13 @@ const authStateMachine = createMachine<AuthStateContext>(
               target: [PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_IDENTITY_FAIL],
             },
           ],
+          [USER_JOURNEY_EVENTS.RESET_PASSWORD_INTERVENTION_EXISTS]: [
+            {
+              target: [
+                PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE,
+              ],
+            },
+          ],
         },
         meta: {
           optionalPaths: [
@@ -796,6 +804,14 @@ const authStateMachine = createMachine<AuthStateContext>(
         },
       },
       [PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_IDENTITY_FAIL]: {
+        on: {
+          [USER_JOURNEY_EVENTS.VERIFY_MFA]: [PATH_NAMES.ENTER_MFA],
+          [USER_JOURNEY_EVENTS.VERIFY_AUTH_APP_CODE]: [
+            PATH_NAMES.ENTER_AUTHENTICATOR_APP_CODE,
+          ],
+        },
+      },
+      [PATH_NAMES.CANNOT_CHANGE_SECURITY_CODES_NO_IDENTITY_DELETE]: {
         on: {
           [USER_JOURNEY_EVENTS.VERIFY_MFA]: [PATH_NAMES.ENTER_MFA],
           [USER_JOURNEY_EVENTS.VERIFY_AUTH_APP_CODE]: [
