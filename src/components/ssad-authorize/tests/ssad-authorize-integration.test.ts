@@ -12,6 +12,7 @@ import esmock from "esmock";
 
 const SSAD_REDIRECT_URL = "https://test-amc-url.com/authorize?state=test-state";
 const AMC_COOKIE = "some-cookie-value";
+const RP_CLIENT_ID = "some-rp-client-id";
 
 describe("SSAD authorize", () => {
   const REQUEST_PATH = PATH_NAMES.SSAD_AUTHORIZE;
@@ -47,6 +48,7 @@ describe("SSAD authorize", () => {
       nock(baseApi)
         .post(API_ENDPOINTS.AMC_AUTHORIZE, {
           journeyType: AMC_JOURNEY_TYPES.SELF_SERVE_ACCOUNT_DELETION,
+          rpClientId: RP_CLIENT_ID,
         })
         .once()
         .reply(200, {
@@ -73,6 +75,7 @@ describe("SSAD authorize", () => {
                 res.locals.clientSessionId = "client-session-id";
                 res.locals.persistentSessionId = "persistent-session-id";
 
+                req.session.client = { rpClientId: RP_CLIENT_ID };
                 req.session.user = {
                   email: "test@test.com",
                   journey: {

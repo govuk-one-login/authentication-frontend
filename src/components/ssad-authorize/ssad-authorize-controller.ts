@@ -17,7 +17,8 @@ export function ssadAuthorizeGet(
       clientSessionId,
       persistentSessionId,
       req,
-      AMC_JOURNEY_TYPES.SELF_SERVE_ACCOUNT_DELETION
+      AMC_JOURNEY_TYPES.SELF_SERVE_ACCOUNT_DELETION,
+      req.session.client.rpClientId
     );
 
     if (!result.success) {

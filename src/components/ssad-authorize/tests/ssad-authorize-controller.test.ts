@@ -2,7 +2,11 @@ import type { RequestOutput, ResponseOutput } from "mock-req-res";
 import { mockResponse } from "mock-req-res";
 import sinon from "sinon";
 import { createMockRequest } from "../../../../test/helpers/mock-request-helper.js";
-import { HTTP_STATUS_CODES, PATH_NAMES } from "../../../app.constants.js";
+import {
+  AMC_JOURNEY_TYPES,
+  HTTP_STATUS_CODES,
+  PATH_NAMES,
+} from "../../../app.constants.js";
 import { ssadAuthorizeGet } from "../ssad-authorize-controller.js";
 import { expect } from "chai";
 import type { AmcAuthorizeInterface } from "../../amc-service/types.js";
@@ -12,8 +16,8 @@ import { strict as assert } from "assert";
 import { describe } from "mocha";
 
 const SSAD_REDIRECT_URL = "https://test-amc-url.com/authorize?state=test-state";
-
 const AMC_COOKIE = "some-hashed-value";
+const RP_CLIENT_ID = "some-rp-client-id";
 
 const fakeSsadAuthorizeService = (
   successfulAuthorizeResponse: boolean,
@@ -40,6 +44,7 @@ describe("ssad authorize controller", () => {
 
   beforeEach(() => {
     req = createMockRequest(PATH_NAMES.SSAD_AUTHORIZE);
+    req.session.client.rpClientId = RP_CLIENT_ID;
     res = mockResponse();
   });
 
@@ -59,6 +64,21 @@ describe("ssad authorize controller", () => {
         domain: "localhost",
       });
       expect(res.redirect).to.have.been.calledWith(SSAD_REDIRECT_URL);
+    });
+
+    it("should call getRedirectUrl with the rpClientId from the session", async () => {
+      const service = fakeSsadAuthorizeService(true, AMC_COOKIE);
+
+      await ssadAuthorizeGet(service)(req as Request, res as Response);
+
+      expect(service.getRedirectUrl).to.have.been.calledWithMatch(
+        sinon.match.any,
+        sinon.match.any,
+        sinon.match.any,
+        sinon.match.any,
+        AMC_JOURNEY_TYPES.SELF_SERVE_ACCOUNT_DELETION,
+        RP_CLIENT_ID
+      );
     });
 
     it("should throw an error and not redirect when the response has no amc cookie", async () => {
