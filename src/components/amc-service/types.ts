@@ -12,7 +12,8 @@ export interface AmcAuthorizeInterface {
     clientSessionId: string,
     persistentSessionId: string,
     req: Request,
-    journeyType: string
+    journeyType: string,
+    rpClientId?: string
   ) => Promise<ApiResponseResult<AmcAuthorizeResponse>>;
 }
 

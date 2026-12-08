@@ -76,4 +76,33 @@ describe("amc authorize service", () => {
       expect(result.success).to.equal(true);
     });
   }
+
+  it("successfully calls the AMC authorize API with rpClientId when provided", async () => {
+    const RP_CLIENT_ID = "some-rp-client-id";
+    const result = await service.getRedirectUrl(
+      sessionId,
+      clientSessionId,
+      diPersistentSessionId,
+      req,
+      AMC_JOURNEY_TYPES.SELF_SERVE_ACCOUNT_DELETION,
+      RP_CLIENT_ID
+    );
+
+    const expectedApiCallDetails = {
+      expectedPath: API_ENDPOINTS.AMC_AUTHORIZE,
+      expectedHeaders: expectedHeadersFromCommonVarsWithSecurityHeaders,
+      expectedBody: {
+        journeyType: AMC_JOURNEY_TYPES.SELF_SERVE_ACCOUNT_DELETION,
+        rpClientId: RP_CLIENT_ID,
+      },
+    };
+
+    checkApiCallMadeWithExpectedBodyAndHeaders(
+      result,
+      postStub,
+      true,
+      expectedApiCallDetails
+    );
+    expect(result.success).to.equal(true);
+  });
 });

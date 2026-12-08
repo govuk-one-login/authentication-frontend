@@ -15,7 +15,8 @@ export function amcAuthorizeService(axios: Http = http): AmcAuthorizeInterface {
     clientSessionId: string,
     persistentSessionId: string,
     req: Request,
-    journeyType: string
+    journeyType: string,
+    rpClientId?: string
   ): Promise<ApiResponseResult<AmcAuthorizeResponse>> {
     const config = getInternalRequestConfigWithSecurityHeaders(
       {
@@ -26,10 +27,11 @@ export function amcAuthorizeService(axios: Http = http): AmcAuthorizeInterface {
       req,
       API_ENDPOINTS.AMC_AUTHORIZE
     );
+    const body = rpClientId ? { journeyType, rpClientId } : { journeyType };
 
     const response = await axios.client.post<AmcAuthorizeResponse>(
       API_ENDPOINTS.AMC_AUTHORIZE,
-      { journeyType },
+      body,
       config
     );
     return createApiResponse<AmcAuthorizeResponse>(response);
