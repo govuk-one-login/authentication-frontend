@@ -32,6 +32,8 @@ const VALID_CALLS: ReadonlySet<keyof StubbedApiResponses> = new Set([
   "accountInterventionsResponse",
   "resetPasswordRequestResponse",
   "resetPasswordResponse",
+  "mfaResetAuthorizeResponse",
+  "reverificationResultResponse",
 ]);
 
 function isValidCall(call: string): call is keyof StubbedApiResponses {

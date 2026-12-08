@@ -9,6 +9,8 @@ import type {
   ResetPasswordResponse,
   AccountInterventionsResponse,
   SignUpResponse,
+  MfaResetAuthorizeResponse,
+  ReverificationResultResponse,
 } from "./responses/api-responses.type.js";
 
 export interface StubbedApiResponses {
@@ -23,4 +25,6 @@ export interface StubbedApiResponses {
   accountInterventionsResponse?: AccountInterventionsResponse;
   resetPasswordRequestResponse?: ResetPasswordRequestResponse;
   resetPasswordResponse?: ResetPasswordResponse;
+  mfaResetAuthorizeResponse?: MfaResetAuthorizeResponse;
+  reverificationResultResponse?: ReverificationResultResponse;
 }
