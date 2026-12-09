@@ -454,6 +454,14 @@ describe("state-machine", () => {
         event: USER_JOURNEY_EVENTS.VERIFY_AUTH_APP_CODE,
         expectedPath: PATH_NAMES.ENTER_AUTHENTICATOR_APP_CODE,
       },
+      {
+        event: USER_JOURNEY_EVENTS.PERMANENTLY_BLOCKED_INTERVENTION,
+        expectedPath: PATH_NAMES.UNAVAILABLE_PERMANENT,
+      },
+      {
+        event: USER_JOURNEY_EVENTS.TEMPORARILY_BLOCKED_INTERVENTION,
+        expectedPath: PATH_NAMES.UNAVAILABLE_TEMPORARY,
+      },
     ].forEach(({ event, expectedPath }) => {
       it(`should move from ${PATH_NAMES.SSAD_CALLBACK} to ${expectedPath} on ${event}`, () => {
         const nextState = getNextState(

@@ -65,4 +65,14 @@ export interface AMCActionErrorDetails {
     code: number;
     description: AMC_ERROR_DESCRIPTION;
   };
+  accountInterventionsStatus?: AMCAccountInterventionsStatus;
+}
+
+export interface AMCAccountInterventionsStatus {
+  state: {
+    blocked: boolean;
+    suspended: boolean;
+    resetPassword: boolean;
+    reproveIdentity: boolean;
+  };
 }

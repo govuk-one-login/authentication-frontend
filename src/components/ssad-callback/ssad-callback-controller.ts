@@ -6,6 +6,8 @@ import xss from "xss";
 import {
   AMC_ERROR_DESCRIPTION,
   AMC_SCOPE,
+  type AMCAccountInterventionsStatus,
+  type AMCActionErrorDetails,
   type AMCOutcome,
   type AMCResultInterface,
 } from "../amc-service/types.js";
@@ -68,44 +70,60 @@ export function ssadCallbackGet(
         )
       );
     } else {
-      const errorDescription = getErrorDescription(result.data);
+      const errorDetails = getErrorDetails(result.data);
 
       req.log.info(
-        `Account deletion not completed for session id ${sessionId} with error ${errorDescription}`
+        `Account deletion not completed for session id ${sessionId} with error ${errorDetails?.error?.description}`
       );
 
       res.redirect(
         await getNextPathAndUpdateJourney(
           req,
           res,
-          getJourneyEventForError(
-            errorDescription,
-            req.session.user.mfaMethodType
-          )
+          getJourneyEventForError(errorDetails, req.session.user.mfaMethodType)
         )
       );
     }
   };
 }
 
-function getErrorDescription(result: AMCOutcome) {
-  const failedAction = result.actions.find((action) => !action.success);
-
-  return failedAction?.details?.error?.description;
+function getErrorDetails(result: AMCOutcome) {
+  return result.actions.find((action) => !action.success)?.details;
 }
 
 function getJourneyEventForError(
-  amcErrorDescription: AMC_ERROR_DESCRIPTION,
+  errorDetails: AMCActionErrorDetails | undefined,
   mfaMethodType: MFA_METHOD_TYPE
 ) {
+  const amcErrorDescription = errorDetails?.error?.description;
+
   switch (amcErrorDescription) {
     case AMC_ERROR_DESCRIPTION.USER_BACKED_OUT_OF_JOURNEY:
     case AMC_ERROR_DESCRIPTION.USER_ABORTED_JOURNEY:
       return getMfaEntryEvent(mfaMethodType);
+    case AMC_ERROR_DESCRIPTION.ACCOUNT_HAS_INTERVENTIONS:
+      return getJourneyEventForInterventions(
+        errorDetails.accountInterventionsStatus
+      );
     default:
       throw new BadRequestError(
         `Unexpected error description: ${amcErrorDescription}`,
         500
       );
   }
+}
+
+function getJourneyEventForInterventions(
+  accountInterventionsStatus: AMCAccountInterventionsStatus | undefined
+) {
+  if (accountInterventionsStatus?.state?.blocked) {
+    return USER_JOURNEY_EVENTS.PERMANENTLY_BLOCKED_INTERVENTION;
+  }
+  if (accountInterventionsStatus?.state?.suspended) {
+    return USER_JOURNEY_EVENTS.TEMPORARILY_BLOCKED_INTERVENTION;
+  }
+  throw new BadRequestError(
+    "Account has interventions but is not blocked or suspended",
+    500
+  );
 }

@@ -32,7 +32,10 @@ const completedAction = {
   details: {},
 };
 
-const accountDeleteFailure = (description: string) =>
+const accountDeleteFailure = (
+  description: string,
+  accountInterventionsStatus?: { state: object }
+) =>
   amcOutcome("account-delete", false, [
     completedAction,
     {
@@ -40,9 +43,20 @@ const accountDeleteFailure = (description: string) =>
       startedAt: 1,
       completedAt: 1,
       success: false,
-      details: { error: { code: 1001, description } },
+      details: {
+        error: { code: 1001, description },
+        accountInterventionsStatus,
+      },
     },
   ]);
+
+const interventionState = (state: object) => ({
+  blocked: false,
+  suspended: false,
+  resetPassword: false,
+  reproveIdentity: false,
+  ...state,
+});
 
 const createMockService = (success: boolean, data: unknown) => {
   return {
@@ -133,6 +147,68 @@ describe("ssad-callback-controller", () => {
       await ssadCallbackGet(fakeService)(req as Request, res as Response);
 
       expect(res.redirect).to.have.been.calledWith(expectedPath);
+    });
+  });
+
+  [
+    {
+      state: { blocked: true },
+      expectedPath: PATH_NAMES.UNAVAILABLE_PERMANENT,
+    },
+    {
+      state: { suspended: true },
+      expectedPath: PATH_NAMES.UNAVAILABLE_TEMPORARY,
+    },
+    {
+      state: { suspended: true, reproveIdentity: true },
+      expectedPath: PATH_NAMES.UNAVAILABLE_TEMPORARY,
+    },
+  ].forEach(({ state, expectedPath }) => {
+    it(`should redirect to ${expectedPath} when AMC returns AccountHasInterventions with ${JSON.stringify(state)}`, async () => {
+      const fakeService = createMockService(
+        true,
+        accountDeleteFailure("AccountHasInterventions", {
+          state: interventionState(state),
+        })
+      );
+
+      await ssadCallbackGet(fakeService)(req as Request, res as Response);
+
+      expect(res.redirect).to.have.been.calledWith(expectedPath);
+    });
+  });
+
+  [
+    {
+      scenario: "a state that is not blocked or suspended",
+      accountInterventionsStatus: { state: interventionState({}) },
+    },
+    {
+      scenario: "no accountInterventionsStatus",
+      accountInterventionsStatus: undefined,
+    },
+  ].forEach(({ scenario, accountInterventionsStatus }) => {
+    it(`should raise error when AMC returns AccountHasInterventions with ${scenario}`, async () => {
+      const fakeService = createMockService(
+        true,
+        accountDeleteFailure(
+          "AccountHasInterventions",
+          accountInterventionsStatus
+        )
+      );
+
+      await assert.rejects(
+        async () =>
+          ssadCallbackGet(fakeService)(req as Request, res as Response),
+        (error: Error) => {
+          expect(error).to.be.instanceOf(BadRequestError);
+          expect(error.message).to.equal(
+            "500:Account has interventions but is not blocked or suspended"
+          );
+          return true;
+        }
+      );
+      expect(res.redirect).not.to.have.been.called;
     });
   });
 
