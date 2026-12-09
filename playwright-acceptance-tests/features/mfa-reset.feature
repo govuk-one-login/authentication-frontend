@@ -22,3 +22,23 @@ Feature: The MFA reset process.
     Then the user is taken to the "You’ve changed how you get security codes" page
     When the user clicks the continue button
     Then the user is returned to the service
+
+# ************************* AUTH APP Section *************************
+  Scenario: Auth app User selects Authenticate app for MFA reset after successful identity verification
+    Given a user does not have an authenticated session
+    When the user comes from the stub relying party with default options and is taken to the "Create your GOV.UK One Login or sign in" page
+    And the user selects sign in
+    And the user enters an email address of an existing account
+    And the user enters a correct password and has auth app mfa
+    And the user clicks details with text "I do not have access to the authenticator app"
+    And the IPV journey becomes available
+    And the user clicks link "check if you can change how you get security codes"
+    And the IPV journey becomes available
+    When the user clicks the continue button
+    Then the user is taken to the "How do you want to get security codes" page
+    When the user chooses auth app to get security codes
+    Then the user is taken to the "Set up an authenticator app" page
+    And the user enters the correct security code from their auth app
+    Then the user is taken to the "You’ve changed how you get security codes" page
+    When the user clicks the continue button
+    Then the user is returned to the service
