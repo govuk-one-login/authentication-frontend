@@ -24,7 +24,9 @@ type ApiCall =
   | "authenticationAuthCodeResponse"
   | "accountInterventionsResponse"
   | "resetPasswordRequestResponse"
-  | "resetPasswordResponse";
+  | "resetPasswordResponse"
+  | "mfaResetAuthorizeResponse"
+  | "reverificationResultResponse";
 
 function stubUrl(): string {
   return process.env.API_STUB_URL || "http://api-stub:8080";
@@ -65,4 +67,8 @@ export const stub = {
     setResponse("accountInterventionsResponse", response),
   setSignUpResponse: (response: StubResponse): Promise<void> =>
     setResponse("signUpResponse", response),
+  setMfaResetAuthorizeResponse: (response: StubResponse): Promise<void> =>
+    setResponse("mfaResetAuthorizeResponse", response),
+  setReverificationResultResponse: (response: StubResponse): Promise<void> =>
+    setResponse("reverificationResultResponse", response),
 };

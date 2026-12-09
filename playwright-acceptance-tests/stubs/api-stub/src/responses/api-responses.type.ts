@@ -99,6 +99,28 @@ export interface ResetPasswordResponse {
   };
 }
 
+export interface MfaResetAuthorizeResponse {
+  status: number;
+  body: {
+    authorize_url: string;
+    code?: number;
+  };
+}
+
+export interface ReverificationResultResponse {
+  status: number;
+  body: {
+    sub: string;
+    success: boolean;
+    failure_code?:
+      | "no_identity_available"
+      | "identity_check_incomplete"
+      | "identity_check_failed"
+      | "identity_did_not_match";
+    failure_description?: string;
+  };
+}
+
 interface ResetPasswordRequestMfaMethod {
   id: string;
   type: MfaMethodType;
