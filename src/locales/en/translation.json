@@ -2357,7 +2357,7 @@
         "authApp": "Use your authenticator app"
       },
       "mfaReset": {
-        "preamble": "If you have permanently lost access to both of these methods, ",
+        "preamble": "If you no longer have access to both of these methods, ",
         "link": "check if you can change how you get security codes"
       },
       "error": {
