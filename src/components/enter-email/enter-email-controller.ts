@@ -96,6 +96,8 @@ async function getExistingUserAndPopulateSessionData(
   req.session.user.isAccountCreationJourney = !result.data.doesUserExist;
   req.session.user.needsForcedMFAReset =
     result.data.needsForcedMFAResetAfterMFACheck;
+  req.session.user.internalCommonSubjectId =
+    result.data.internalCommonSubjectId ?? undefined;
 
   return result.data.doesUserExist;
 }
