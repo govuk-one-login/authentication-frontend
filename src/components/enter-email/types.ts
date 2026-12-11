@@ -11,6 +11,7 @@ export interface UserExists extends DefaultApiResponse {
   hasActivePasskey: boolean | null;
   needsForcedMFAResetAfterMFACheck: boolean;
   shouldSuppressPasskeyRegistrationPrompt: boolean;
+  internalCommonSubjectId?: string;
 }
 export interface LockoutInformation {
   lockType: string;
