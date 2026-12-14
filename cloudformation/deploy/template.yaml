@@ -192,21 +192,6 @@ Conditions:
                 ]
               - "Yes"
 
-  IsSplunkEnabled:
-    Fn::Equals:
-      - !FindInMap [
-          EnvironmentConfiguration,
-          !Ref Environment,
-          IsSplunkEnabled,
-          DefaultValue: "No",
-        ]
-      - "Yes"
-
-  IsSplunkandServicedown:
-    Fn::And:
-      - !Condition DeployServiceDownPage
-      - !Condition IsSplunkEnabled
-
   UseAlarmActions:
     Fn::Or:
       - Fn::And:
@@ -416,7 +401,6 @@ Mappings:
         MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1P2vcnCdqx+MDwMTrJy47tV5ryTf
         kRaZYTpLsfCpC79ZgKSYEBcguuOUP4DvJpyHomBEnxeUs7s5KRgyMQjY4g==
         -----END PUBLIC KEY-----
-      IsSplunkEnabled: "No"
       SupportHTTPKeepAlive: "Yes"
       migratedDomain: signin.dev.account.gov.uk
       ECSServiceCanaryPhasedDeploy: "Yes"
@@ -442,7 +426,6 @@ Mappings:
         MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmzWAucozlF6eykmgikXj2kI03O7V
         WwuA51+3Ak+stF2dddC60WXEKhrFumKBUnE5GhJNg4v0iN948Mwl+vz5Xw==
         -----END PUBLIC KEY-----
-      IsSplunkEnabled: "No"
       SupportHTTPKeepAlive: "Yes"
       migratedDomain: signin.build.account.gov.uk
       ECSServiceCanaryPhasedDeploy: "Yes"
@@ -474,7 +457,6 @@ Mappings:
       passwordResetCodeEnteredWrongBlockedMinutes: 120
       reducedCodeBlockDurationMinutes: 15
       GA4Enabled: "true"
-      IsSplunkEnabled: "No"
       SupportHTTPKeepAlive: "Yes"
       migratedDomain: signin.staging.account.gov.uk
       ECSServiceCanaryPhasedDeploy: "Yes"
@@ -501,7 +483,6 @@ Mappings:
       codeRequestBlockedMinutes: 120
       passwordResetCodeEnteredWrongBlockedMinutes: 120
       reducedCodeBlockDurationMinutes: 15
-      IsSplunkEnabled: "No"
       SupportHTTPKeepAlive: "Yes"
       migratedDomain: signin.integration.account.gov.uk
       ECSServiceCanaryPhasedDeploy: "Yes"
@@ -530,7 +511,6 @@ Mappings:
       reducedCodeBlockDurationMinutes: 15
       GA4Enabled: "true"
       googleAnalytics4GTMContainerId: "GTM-K4PBJH3"
-      IsSplunkEnabled: "No"
       SupportHTTPKeepAlive: "Yes"
       migratedDomain: signin.account.gov.uk
       ECSServiceCanaryPhasedDeploy: "Yes"
@@ -2274,13 +2254,7 @@ Resources:
         - Key: Source
           Value: govuk-one-login/authentication-frontend/cloudformation/deploy/template.yaml
 
-  ServiceDownTaskLogsSubscriptionFilter:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsSplunkandServicedown
-    Properties:
-      DestinationArn: "arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2"
-      FilterPattern: ""
-      LogGroupName: !Ref ServiceDownTaskLogGroup
+
 
   #
   # Logging
@@ -2402,14 +2376,6 @@ Resources:
           Value: "auth-frontend"
         - Key: Source
           Value: govuk-one-login/authentication-frontend/cloudformation/deploy/template.yaml
-
-  FrontendTaskLogsSubscriptionFilter:
-    Type: AWS::Logs::SubscriptionFilter
-    Condition: IsSplunkEnabled
-    Properties:
-      DestinationArn: "arn:aws:logs:eu-west-2:885513274347:destination:csls_cw_logs_destination_prodpython-2"
-      FilterPattern: ""
-      LogGroupName: !Ref FrontendTaskLogGroup
 
   #
   # Encryption
