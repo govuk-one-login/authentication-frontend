@@ -117,6 +117,11 @@ updates:
       interval: "cron"
       cronjob: "0 3 1,15 * *"
     open-pull-requests-limit: 5
+    ignore:
+      # The mcr.microsoft.com/playwright image (in snapshots-playwright.Dockerfile) must stay
+      # be the same version as @playwright/test npm version. Bumping the image tag independently
+      # of the npm package breaks snapshot-tests
+      - dependency-name: "playwright"
     groups:
       docker-all-dependencies:
         patterns:
