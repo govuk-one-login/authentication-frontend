@@ -109,6 +109,22 @@ updates:
     commit-message:
       prefix: BAU
 
+  - package-ecosystem: docker
+    directories:
+      - "/"
+      - "/service-down-page-config"
+    schedule:
+      interval: "cron"
+      cronjob: "0 3 1,15 * *"
+    open-pull-requests-limit: 5
+    groups:
+      docker-all-dependencies:
+        patterns:
+          - "*"
+    target-branch: main
+    commit-message:
+      prefix: BAU
+
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
