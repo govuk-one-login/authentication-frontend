@@ -338,6 +338,9 @@ Conditions:
       - Fn::Equals: [!Ref Environment, build]
       - Fn::Equals: [!Ref Environment, staging]
 
+  UseLeastOutstandingRequests:
+    Fn::Equals: [!Ref Environment, staging]
+
 Mappings:
 
   EnvironmentConfiguration:
@@ -1415,6 +1418,11 @@ Resources:
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "90"
+        - Key: load_balancing.algorithm.type
+          Value: !If
+            - UseLeastOutstandingRequests
+            - least_outstanding_requests
+            - round_robin
       Tags:
         - Key: Name
           Value: !Sub "${AWS::StackName}-ApplicationLoadBalancerTargetGroupA"
@@ -1449,6 +1457,11 @@ Resources:
       TargetGroupAttributes:
         - Key: deregistration_delay.timeout_seconds
           Value: "90"
+        - Key: load_balancing.algorithm.type
+          Value: !If
+            - UseLeastOutstandingRequests
+            - least_outstanding_requests
+            - round_robin
       Tags:
         - Key: Name
           Value: !Sub "${AWS::StackName}-ApplicationLoadBalancerTargetGroupB"
