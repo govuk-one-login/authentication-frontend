@@ -42,6 +42,12 @@ describe("enter email controller", () => {
     { browserSupportsWebAuthn: undefined, expectedValInSession: false },
   ];
 
+  const internalCommonSubjectIdExpectedValues = [
+    { response: "valid-sub-id", expectedResult: "valid-sub-id" },
+    { response: null, expectedResult: undefined },
+    { response: undefined, expectedResult: undefined },
+  ];
+
   beforeEach(() => {
     res = mockResponse();
     clock = sinon.useFakeTimers({
@@ -511,6 +517,28 @@ describe("enter email controller", () => {
         ).to.eq(value);
       });
     });
+
+    internalCommonSubjectIdExpectedValues.forEach(
+      ({ response, expectedResult }) => {
+        it(`should save the internalCommonSubjectId as ${expectedResult} in the users session when the field in response is ${response}`, async () => {
+          const fakeService: EnterEmailServiceInterface = {
+            userExists: sinon.fake.returns({
+              success: true,
+              data: {
+                doesUserExist: true,
+                internalCommonSubjectId: response,
+              },
+            }),
+          } as unknown as EnterEmailServiceInterface;
+
+          await enterEmailPost(fakeService)(req as Request, res as Response);
+
+          expect(req.session.user.internalCommonSubjectId).to.eq(
+            expectedResult
+          );
+        });
+      }
+    );
   });
 
   describe("enterEmailCreatePost", () => {
@@ -641,5 +669,30 @@ describe("enter email controller", () => {
         "security-code-error/index-wait.njk"
       );
     });
+
+    internalCommonSubjectIdExpectedValues.forEach(
+      ({ response, expectedResult }) => {
+        it(`should save the internalCommonSubjectId as ${expectedResult} in the users session when the field in response is ${response}`, async () => {
+          const fakeService: EnterEmailServiceInterface = {
+            userExists: sinon.fake.returns({
+              success: true,
+              data: {
+                doesUserExist: true,
+                internalCommonSubjectId: response,
+              },
+            }),
+          } as unknown as EnterEmailServiceInterface;
+
+          await enterEmailCreatePost(fakeService)(
+            req as Request,
+            res as Response
+          );
+
+          expect(req.session.user.internalCommonSubjectId).to.eq(
+            expectedResult
+          );
+        });
+      }
+    );
   });
 });

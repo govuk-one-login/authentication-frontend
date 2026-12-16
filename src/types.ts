@@ -100,6 +100,7 @@ export interface UserSession {
   backendIndicatesPasskeyPromptShouldBeSkipped?: boolean;
   cannotSignInPasskeyAuthOptions?: string;
   accountInterventionAppliedDuringPasskeyRegistration?: boolean;
+  internalCommonSubjectId?: string;
 }
 
 export interface UserSessionClient {
