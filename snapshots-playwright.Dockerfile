@@ -1,4 +1,4 @@
-FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS builder
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS builder
 
 WORKDIR /app
 COPY .npmrc ./
@@ -9,7 +9,7 @@ RUN --mount=type=secret,id=node_auth_token \
     export NODE_AUTH_TOKEN=$(cat /run/secrets/node_auth_token) && \
     npm ci --ignore-scripts
 
-FROM mcr.microsoft.com/playwright:v1.59.1-noble@sha256:eac9b0a5312cdab40ee8c2429df5bf19bffdccf8f3bf3c42268e173f97541645 AS playwright
+FROM mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe AS playwright
 
 WORKDIR /app
 RUN chown -R pwuser:pwuser /app

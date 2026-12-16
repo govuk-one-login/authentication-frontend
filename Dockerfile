@@ -1,5 +1,5 @@
 # In general changes should be synced with `dev.Dockerfile` (excluding the Dynatrace layer)
-FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS builder
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS builder
 
 WORKDIR /app
 COPY .npmrc ./
@@ -15,7 +15,7 @@ COPY ./@types ./@types
 COPY ./src ./src
 RUN npm run build && npm ci --ignore-scripts --omit=dev
 
-FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS journey_map_builder
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS journey_map_builder
 
 WORKDIR /app/journey-map
 COPY .npmrc ./
@@ -29,7 +29,7 @@ COPY journey-map/src ./src
 COPY journey-map/public ./public
 RUN npm run build
 
-FROM node:24.22.1-alpine3.24@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS final
+FROM node:26.15.0-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS final
 
 RUN apk add --no-cache tini
 
