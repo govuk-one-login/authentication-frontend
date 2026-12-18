@@ -72,3 +72,12 @@ Then(
     ).toHaveCount(0);
   }
 );
+
+Then(
+  "the URL has suffix {string}",
+  async function (this: PlaywrightWorld, urlSuffix: string): Promise<void> {
+    await expect(requirePage(this)).toHaveURL((url) =>
+      url.pathname.endsWith(urlSuffix)
+    );
+  }
+);
